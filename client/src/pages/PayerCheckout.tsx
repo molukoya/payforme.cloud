@@ -1,3 +1,4 @@
+import { Logo } from "@/components/Logo";
 import { useState } from "react";
 import { useParams, useLocation, Link } from "wouter";
 import { useQuery, useMutation } from "@tanstack/react-query";
@@ -32,6 +33,7 @@ function DemoHeader({ text }: { text: string }) {
       <div className="border-b-2 border-accent/20 bg-gradient-to-r from-accent/10 to-accent/5 py-3 pt-6">
         <div className="container mx-auto px-4 text-center">
           <div className="flex items-center justify-center gap-2">
+            <Logo markClassName="h-7 w-7" wordmarkClassName="text-xl" className="mr-2 gap-2" />
             <Badge className="bg-accent">Demo Payment</Badge>
             <span className="text-sm text-muted-foreground">{text}</span>
           </div>

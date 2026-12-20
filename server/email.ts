@@ -34,12 +34,14 @@ function getBaseTemplate(content: string, preheader?: string): string {
         <table role="presentation" width="600" cellpadding="0" cellspacing="0" style="max-width:600px;width:100%;">
           <!-- Header -->
           <tr>
-            <td style="padding:24px 32px;background:linear-gradient(135deg,#6366f1 0%,#8b5cf6 100%);border-radius:12px 12px 0 0;">
+            <td style="padding:24px 32px;background-color:#7c3bed;background-image:linear-gradient(135deg,#7c3bed 0%,#e92063 100%);border-radius:12px 12px 0 0;">
               <table role="presentation" width="100%" cellpadding="0" cellspacing="0">
                 <tr>
                   <td>
-                    <h1 style="margin:0;color:#ffffff;font-size:28px;font-weight:700;letter-spacing:-0.5px;">Payforme</h1>
-                    <p style="margin:4px 0 0;color:rgba(255,255,255,0.85);font-size:14px;">Payment Processing Made Simple</p>
+                    <a href="${BASE_URL}" style="text-decoration:none;">
+                      <img src="${BASE_URL}/email-logo.png" width="213" height="52" alt="Payforme" style="display:block;border:0;outline:none;color:#ffffff;font-size:28px;font-weight:700;">
+                    </a>
+                    <p style="margin:8px 0 0;color:rgba(255,255,255,0.85);font-size:14px;">Someone pays for you</p>
                   </td>
                 </tr>
               </table>
@@ -109,7 +111,7 @@ export const emailTemplates = {
         <li>Access your API documentation</li>
         <li>Start integrating Payforme into your checkout</li>
       </ul>
-      <a href="${BASE_URL}/merchant/dashboard" style="display:inline-block;padding:14px 28px;background:linear-gradient(135deg,#6366f1 0%,#8b5cf6 100%);color:#ffffff;text-decoration:none;border-radius:8px;font-weight:600;font-size:15px;">
+      <a href="${BASE_URL}/merchant/dashboard" style="display:inline-block;padding:14px 28px;background-color:#7c3bed;background-image:linear-gradient(135deg,#7c3bed 0%,#e92063 100%);color:#ffffff;text-decoration:none;border-radius:8px;font-weight:600;font-size:15px;">
         Go to Dashboard
       </a>
     `;
@@ -158,7 +160,7 @@ export const emailTemplates = {
       <p style="margin:0 0 20px;color:#3f3f46;font-size:16px;line-height:1.6;">
         We received a request to reset your Payforme account password. Click the button below to set a new password:
       </p>
-      <a href="${resetUrl}" style="display:inline-block;padding:14px 28px;background:linear-gradient(135deg,#6366f1 0%,#8b5cf6 100%);color:#ffffff;text-decoration:none;border-radius:8px;font-weight:600;font-size:15px;margin-bottom:24px;">
+      <a href="${resetUrl}" style="display:inline-block;padding:14px 28px;background-color:#7c3bed;background-image:linear-gradient(135deg,#7c3bed 0%,#e92063 100%);color:#ffffff;text-decoration:none;border-radius:8px;font-weight:600;font-size:15px;margin-bottom:24px;">
         Reset Password
       </a>
       <p style="margin:24px 0 0;color:#71717a;font-size:14px;">
@@ -214,7 +216,7 @@ export const emailTemplates = {
           </td>
         </tr>
       </table>
-      <a href="${BASE_URL}/payforme-admin-portal" style="display:inline-block;padding:14px 28px;background:linear-gradient(135deg,#6366f1 0%,#8b5cf6 100%);color:#ffffff;text-decoration:none;border-radius:8px;font-weight:600;font-size:15px;">
+      <a href="${BASE_URL}/payforme-admin-portal" style="display:inline-block;padding:14px 28px;background-color:#7c3bed;background-image:linear-gradient(135deg,#7c3bed 0%,#e92063 100%);color:#ffffff;text-decoration:none;border-radius:8px;font-weight:600;font-size:15px;">
         Review in Admin Portal
       </a>
     `;
@@ -256,12 +258,12 @@ export const emailTemplates = {
         <tfoot>
           <tr>
             <td style="padding:16px 0;font-size:16px;font-weight:600;color:#18181b;">Total</td>
-            <td style="padding:16px 0;text-align:right;font-size:18px;font-weight:700;color:#6366f1;">${formatCurrency(total)}</td>
+            <td style="padding:16px 0;text-align:right;font-size:18px;font-weight:700;color:#7c3bed;">${formatCurrency(total)}</td>
           </tr>
         </tfoot>
       </table>
       
-      <a href="${paymentLink}" style="display:inline-block;padding:16px 32px;background:linear-gradient(135deg,#6366f1 0%,#8b5cf6 100%);color:#ffffff;text-decoration:none;border-radius:8px;font-weight:600;font-size:16px;width:100%;text-align:center;box-sizing:border-box;">
+      <a href="${paymentLink}" style="display:inline-block;padding:16px 32px;background-color:#7c3bed;background-image:linear-gradient(135deg,#7c3bed 0%,#e92063 100%);color:#ffffff;text-decoration:none;border-radius:8px;font-weight:600;font-size:16px;width:100%;text-align:center;box-sizing:border-box;">
         Complete Payment
       </a>
       
@@ -293,7 +295,7 @@ export const emailTemplates = {
         <tr>
           <td>
             <p style="margin:0 0 8px;color:#71717a;font-size:13px;">Your Access PIN</p>
-            <p style="margin:0;color:#6366f1;font-size:32px;font-weight:700;letter-spacing:8px;">${accessPin}</p>
+            <p style="margin:0;color:#7c3bed;font-size:32px;font-weight:700;letter-spacing:8px;">${accessPin}</p>
             <p style="margin:8px 0 0;color:#71717a;font-size:12px;">Use this PIN with your email to track your orders</p>
           </td>
         </tr>
@@ -303,7 +305,7 @@ export const emailTemplates = {
         ${itemsHtml}
         <tr>
           <td style="padding:12px 0;border-top:1px solid #e4e4e7;font-weight:600;color:#18181b;">Total</td>
-          <td style="padding:12px 0;border-top:1px solid #e4e4e7;text-align:right;font-weight:600;color:#6366f1;">${formatCurrency(total)}</td>
+          <td style="padding:12px 0;border-top:1px solid #e4e4e7;text-align:right;font-weight:600;color:#7c3bed;">${formatCurrency(total)}</td>
         </tr>
       </table>
       
@@ -407,7 +409,7 @@ export const emailTemplates = {
         </tr>
       </table>
       
-      <a href="${BASE_URL}/merchant/dashboard" style="display:inline-block;padding:14px 28px;background:linear-gradient(135deg,#6366f1 0%,#8b5cf6 100%);color:#ffffff;text-decoration:none;border-radius:8px;font-weight:600;font-size:15px;">
+      <a href="${BASE_URL}/merchant/dashboard" style="display:inline-block;padding:14px 28px;background-color:#7c3bed;background-image:linear-gradient(135deg,#7c3bed 0%,#e92063 100%);color:#ffffff;text-decoration:none;border-radius:8px;font-weight:600;font-size:15px;">
         View in Dashboard
       </a>
     `;
@@ -520,7 +522,7 @@ export const emailService = {
       <p style="margin:0 0 24px;color:#3f3f46;font-size:16px;line-height:1.6;">
         If you did not make this change, please contact our support team immediately as your account may be compromised.
       </p>
-      <a href="${BASE_URL}/merchant/login" style="display:inline-block;padding:14px 28px;background:linear-gradient(135deg,#6366f1 0%,#8b5cf6 100%);color:#ffffff;text-decoration:none;border-radius:8px;font-weight:600;font-size:15px;">
+      <a href="${BASE_URL}/merchant/login" style="display:inline-block;padding:14px 28px;background-color:#7c3bed;background-image:linear-gradient(135deg,#7c3bed 0%,#e92063 100%);color:#ffffff;text-decoration:none;border-radius:8px;font-weight:600;font-size:15px;">
         Log In to Your Account
       </a>
     `;

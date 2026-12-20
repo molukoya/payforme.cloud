@@ -1,3 +1,4 @@
+import { LogoMark } from "@/components/Logo";
 import { useState } from "react";
 import { useLocation } from "wouter";
 import { useMutation } from "@tanstack/react-query";
@@ -8,7 +9,7 @@ import { Label } from "@/components/ui/label";
 import { useToast } from "@/hooks/use-toast";
 import { Spinner } from "@/components/ui/spinner";
 import { apiRequest } from "@/lib/queryClient";
-import { Shield, ArrowRight } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 
 export default function AdminLogin() {
   const [, navigate] = useLocation();
@@ -43,9 +44,7 @@ export default function AdminLogin() {
     <div className="min-h-screen bg-gradient-to-br from-slate-900 to-slate-800 flex items-center justify-center p-4">
       <Card className="w-full max-w-md border-2 border-slate-700 bg-slate-800/50 p-8">
         <div className="mb-8 text-center">
-          <div className="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-2xl bg-gradient-to-br from-red-600 to-orange-600">
-            <Shield className="h-8 w-8 text-white" />
-          </div>
+          <LogoMark className="mx-auto mb-4 h-16 w-16" title="Payforme" />
           <h1 className="text-2xl font-bold text-white">Admin Access</h1>
           <p className="mt-2 text-slate-400">
             Payforme Platform Administration

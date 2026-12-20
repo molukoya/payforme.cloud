@@ -1,3 +1,4 @@
+import { LogoMark } from "@/components/Logo";
 import { useEffect, useState } from "react";
 import { useLocation, Link } from "wouter";
 import { useQuery, useMutation } from "@tanstack/react-query";
@@ -316,9 +317,7 @@ export default function AdminSubscriptions() {
       <header className="border-b border-slate-700 bg-slate-800/50">
         <div className="container mx-auto flex items-center justify-between px-4 py-4">
           <div className="flex items-center gap-3">
-            <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-gradient-to-br from-purple-600 to-indigo-600">
-              <Settings className="h-5 w-5 text-white" />
-            </div>
+            <LogoMark className="h-10 w-10" title="Payforme" />
             <div>
               <h1 className="text-xl font-bold text-white">Subscription Management</h1>
               <p className="text-sm text-slate-400">Platform Settings & Tiers</p>
