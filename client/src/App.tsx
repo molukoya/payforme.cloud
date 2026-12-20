@@ -1,0 +1,89 @@
+import { useEffect } from "react";
+import { Switch, Route, useLocation } from "wouter";
+import { queryClient } from "./lib/queryClient";
+import { QueryClientProvider } from "@tanstack/react-query";
+import { Toaster } from "@/components/ui/toaster";
+import { TooltipProvider } from "@/components/ui/tooltip";
+
+function ScrollToTop() {
+  const [location] = useLocation();
+  
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, [location]);
+  
+  return null;
+}
+import Home from "@/pages/Home";
+import DemoStore from "@/pages/DemoStore";
+import Cart from "@/pages/Cart";
+import PaymentRequest from "@/pages/PaymentRequest";
+import PaymentSent from "@/pages/PaymentSent";
+import PayerCheckout from "@/pages/PayerCheckout";
+import PaymentSuccess from "@/pages/PaymentSuccess";
+import OrderHistoryPage from "@/pages/OrderHistoryPage";
+import DocsPage from "@/pages/DocsPage";
+import FullDocumentation from "@/pages/FullDocumentation";
+import LearnMore from "@/pages/LearnMore";
+import About from "@/pages/About";
+import Contact from "@/pages/Contact";
+import ApiDocs from "@/pages/ApiDocs";
+import MerchantLogin from "@/pages/MerchantLogin";
+import MerchantSignup from "@/pages/MerchantSignup";
+import MerchantForgotPassword from "@/pages/MerchantForgotPassword";
+import MerchantDashboard from "@/pages/MerchantDashboard";
+import MerchantSettings from "@/pages/MerchantSettings";
+import MerchantResetPassword from "@/pages/MerchantResetPassword";
+import MerchantSubscription from "@/pages/MerchantSubscription";
+import MerchantSubscriptionSuccess from "@/pages/MerchantSubscriptionSuccess";
+import AdminLogin from "@/pages/AdminLogin";
+import AdminDashboard from "@/pages/AdminDashboard";
+import AdminSubscriptions from "@/pages/AdminSubscriptions";
+import NotFound from "@/pages/not-found";
+
+function Router() {
+  return (
+    <Switch>
+      <Route path="/" component={Home} />
+      <Route path="/demo-store" component={DemoStore} />
+      <Route path="/cart" component={Cart} />
+      <Route path="/payment-request" component={PaymentRequest} />
+      <Route path="/payment-sent" component={PaymentSent} />
+      <Route path="/pay/:id" component={PayerCheckout} />
+      <Route path="/payment-success" component={PaymentSuccess} />
+      <Route path="/order-history" component={OrderHistoryPage} />
+      <Route path="/docs" component={DocsPage} />
+      <Route path="/documentation" component={FullDocumentation} />
+      <Route path="/learn-more" component={LearnMore} />
+      <Route path="/about" component={About} />
+      <Route path="/contact" component={Contact} />
+      <Route path="/api-docs" component={ApiDocs} />
+      <Route path="/merchant/login" component={MerchantLogin} />
+      <Route path="/merchant/signup" component={MerchantSignup} />
+      <Route path="/merchant/forgot-password" component={MerchantForgotPassword} />
+      <Route path="/merchant/dashboard" component={MerchantDashboard} />
+      <Route path="/merchant/settings" component={MerchantSettings} />
+      <Route path="/merchant/reset-password" component={MerchantResetPassword} />
+      <Route path="/merchant/subscription" component={MerchantSubscription} />
+      <Route path="/merchant/subscription/success" component={MerchantSubscriptionSuccess} />
+      <Route path="/payforme-admin-portal" component={AdminLogin} />
+      <Route path="/admin/dashboard" component={AdminDashboard} />
+      <Route path="/admin/subscriptions" component={AdminSubscriptions} />
+      <Route component={NotFound} />
+    </Switch>
+  );
+}
+
+function App() {
+  return (
+    <QueryClientProvider client={queryClient}>
+      <TooltipProvider>
+        <ScrollToTop />
+        <Toaster />
+        <Router />
+      </TooltipProvider>
+    </QueryClientProvider>
+  );
+}
+
+export default App;
