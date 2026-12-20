@@ -1,3 +1,4 @@
+import { LogoMark } from "@/components/Logo";
 import { useEffect, useState } from "react";
 import { useLocation, Link } from "wouter";
 import { useQuery, useMutation } from "@tanstack/react-query";
@@ -185,6 +186,7 @@ export default function MerchantSubscription() {
           >
             <ArrowLeft className="h-5 w-5" />
           </Button>
+          <LogoMark className="h-10 w-10" title="Payforme" />
           <div>
             <h1 className="text-xl font-bold">Subscription Plans</h1>
             <p className="text-sm text-muted-foreground">Choose the plan that's right for your business</p>

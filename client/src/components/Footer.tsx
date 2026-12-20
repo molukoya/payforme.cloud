@@ -1,3 +1,4 @@
+import { Logo } from "@/components/Logo";
 import { Link } from "wouter";
 
 export default function Footer() {
@@ -8,12 +9,9 @@ export default function Footer() {
       <div className="container mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
         <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
           <div>
-            <div className="mb-4 flex items-center space-x-3">
-              <div className="gradient-primary flex h-10 w-10 items-center justify-center rounded-xl">
-                <span className="text-xl font-bold text-white">T</span>
-              </div>
-              <span className="text-2xl font-serif font-bold">Payforme</span>
-            </div>
+            <Link href="/" className="mb-4 inline-flex" aria-label="Payforme home">
+              <Logo wordmarkClassName="text-2xl" />
+            </Link>
             <p className="text-sm text-muted-foreground">
               Third-party payment processing for the modern web.
             </p>

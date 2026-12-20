@@ -1,3 +1,4 @@
+import { Logo } from "@/components/Logo";
 import { useState, useEffect } from "react";
 import { Link } from "wouter";
 import { Button } from "@/components/ui/button";
@@ -38,7 +39,7 @@ export default function Header() {
     >
       <div className="container mx-auto flex h-20 max-w-7xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
         <Link href="/" className="flex items-center" data-testid="link-home">
-          <span className="text-3xl font-serif font-bold text-foreground">Payforme</span>
+          <Logo className="text-foreground" />
         </Link>
 
         <nav className="hidden items-center gap-2 md:flex">
