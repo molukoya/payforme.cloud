@@ -51,32 +51,6 @@ export const founder = {
     "Merchants add it to their store as one more way to pay, built for gifts, families and shared purchases.",
   ],
 
-  experienceHeading: "Background",
-  experience: [
-    {
-      title: "Manufacturing and engineering leadership",
-      text: "More than eight years of international experience in manufacturing, process development, automation and digital transformation, including leading teams of process and technical engineers, process validation, equipment reliability, Lean manufacturing and data-driven optimization.",
-    },
-    {
-      title: "Robotics and product development",
-      text: "Built mobile supermarket-inventory robot prototypes at the University of Bremen's Institute for Artificial Intelligence (now Ubica Robotics), with ROS SLAM simulation, 3D printing, CNC and laser-cut fabrication, and C++ and Raspberry Pi machine monitoring.",
-    },
-    {
-      title: "Data, automation and software",
-      text: "Works across PLCs, sensors, machine vision, Python, Power BI, machine learning and generative AI tools to turn production data into faster decisions and fewer breakdowns.",
-    },
-    {
-      title: "Early engineering",
-      text: "CAD and CFD design for the University of Benin's Shell Eco-Marathon team, microfluidics research using COMSOL, and membership of the National Society of Black Engineers.",
-    },
-  ],
-
-  education: [
-    { degree: "MSc, Control, Microelectronics and Microsystems", school: "University of Bremen, Germany" },
-    { degree: "BEng, Production Engineering", school: "University of Benin, Nigeria" },
-    { degree: "PMP, Project Management Professional", school: "Project Management Institute" },
-  ],
-
   facts: [
     { label: "Company", value: "Payforme" },
     { label: "Journey", value: "Nigeria, Germany, North America" },
@@ -86,14 +60,6 @@ export const founder = {
   links: [
     { label: "LinkedIn", url: "https://www.linkedin.com/in/michael-olukoya-a738a091/" },
     { label: "Keyholder", url: "https://keyholder.cloud/" },
-  ],
-
-  ventures: [
-    {
-      name: "Keyholder",
-      url: "https://keyholder.cloud/",
-      text: "Property management software for Canadian landlords.",
-    },
   ],
 
   sameAs: [

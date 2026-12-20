@@ -100,26 +100,6 @@ export default function Founder() {
             ))}
           </ul>
 
-          <h2 className="mb-5 mt-12 text-3xl">{founder.experienceHeading}</h2>
-          <div className="grid gap-4 sm:grid-cols-2">
-            {founder.experience.map((item) => (
-              <div key={item.title} className="rounded-2xl border-2 border-primary/10 p-5">
-                <h3 className="mb-2 font-sans text-base font-semibold text-primary">{item.title}</h3>
-                <p className="text-sm leading-relaxed text-muted-foreground">{item.text}</p>
-              </div>
-            ))}
-          </div>
-
-          <h2 className="mb-5 mt-12 text-3xl">Education</h2>
-          <ul className="space-y-3">
-            {founder.education.map((item) => (
-              <li key={item.degree} className="text-lg">
-                <span className="font-semibold">{item.degree}</span>
-                <span className="text-muted-foreground"> · {item.school}</span>
-              </li>
-            ))}
-          </ul>
-
           <div className="mt-12 grid gap-4 sm:grid-cols-3">
             {founder.facts.map((fact) => (
               <div key={fact.label} className="rounded-2xl border-2 border-primary/10 p-5">
@@ -128,21 +108,6 @@ export default function Founder() {
               </div>
             ))}
           </div>
-
-          <h2 className="mb-5 mt-12 text-3xl">Also building</h2>
-          {founder.ventures.map((venture) => (
-            <p key={venture.name} className="text-lg text-muted-foreground">
-              <a
-                href={venture.url}
-                target="_blank"
-                rel="noopener"
-                className="font-semibold text-primary underline-offset-4 hover:underline"
-              >
-                {venture.name}
-              </a>
-              : {venture.text}
-            </p>
-          ))}
 
           <div className="mt-14 flex flex-col items-center justify-between gap-6 rounded-3xl gradient-primary p-8 text-center text-white md:flex-row md:p-10 md:text-left">
             <div>

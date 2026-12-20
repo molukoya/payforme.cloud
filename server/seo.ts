@@ -56,15 +56,6 @@ function founderBodyHtml(): string {
     `<section><h2>About Michael</h2>${founder.about.map(p).join("")}</section>`,
     `<section><h2>${e(founder.whyHeading)}</h2>${founder.why.map(p).join("")}</section>`,
     `<section><h2>${e(founder.howHeading)}</h2><ul>${founder.how.map((t) => `<li>${e(t)}</li>`).join("")}</ul></section>`,
-    `<section><h2>${e(founder.experienceHeading)}</h2>${founder.experience
-      .map((item) => `<h3>${e(item.title)}</h3>${p(item.text)}`)
-      .join("")}</section>`,
-    `<section><h2>Education</h2><ul>${founder.education
-      .map((item) => `<li>${e(item.degree)}, ${e(item.school)}</li>`)
-      .join("")}</ul></section>`,
-    `<section><h2>Also building</h2><ul>${founder.ventures
-      .map((v) => `<li><a href="${e(v.url)}">${e(v.name)}</a>: ${e(v.text)}</li>`)
-      .join("")}</ul></section>`,
     `<nav><ul>${founder.links.map((l) => `<li><a href="${e(l.url)}" rel="me">${e(l.label)}</a></li>`).join("")}`,
     `<li><a href="/contact">Contact</a></li><li><a href="/">Payforme</a></li></ul></nav>`,
     `</div>`,
