@@ -59,11 +59,13 @@ export const founder = {
 
   links: [
     { label: "LinkedIn", url: "https://www.linkedin.com/in/michael-olukoya-a738a091/" },
+    { label: "GitHub", url: "https://github.com/molukoya" },
     { label: "Keyholder", url: "https://keyholder.cloud/" },
   ],
 
   sameAs: [
     "https://www.linkedin.com/in/michael-olukoya-a738a091/",
+    "https://github.com/molukoya",
     "https://keyholder.cloud/michael-olukoya",
   ],
 

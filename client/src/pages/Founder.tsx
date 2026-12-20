@@ -1,6 +1,6 @@
 import { useEffect } from "react";
 import { Link } from "wouter";
-import { ArrowRight, ExternalLink, Linkedin, Mail } from "lucide-react";
+import { ArrowRight, ExternalLink, Github, Linkedin, Mail } from "lucide-react";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import { founder } from "@shared/founder";
@@ -20,7 +20,13 @@ export default function Founder() {
   }, []);
 
   const linkIcon = (label: string) =>
-    label === "LinkedIn" ? <Linkedin className="h-4 w-4" /> : <ExternalLink className="h-4 w-4" />;
+    label === "LinkedIn" ? (
+      <Linkedin className="h-4 w-4" />
+    ) : label === "GitHub" ? (
+      <Github className="h-4 w-4" />
+    ) : (
+      <ExternalLink className="h-4 w-4" />
+    );
 
   return (
     <div className="min-h-screen bg-background">
