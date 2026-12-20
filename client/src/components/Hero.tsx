@@ -20,7 +20,7 @@ const slides = [
   {
     image: slideImage3,
     title: "Get paid directly",
-    subtitle: "No middleman bankaccount",
+    subtitle: "No middleman bank account",
   },
 ];
 
@@ -76,7 +76,7 @@ export default function Hero() {
             <div className="container relative z-10 mx-auto flex h-full max-w-7xl flex-col justify-center px-6 lg:px-12">
               <div className="max-w-4xl space-y-6">
                 <h1 
-                  className="line-clamp-2 text-7xl font-black leading-[0.95] tracking-tight text-white drop-shadow-2xl sm:text-8xl lg:text-9xl"
+                  className="pb-[0.12em] text-6xl font-black leading-[1.05] tracking-tight text-white drop-shadow-2xl sm:text-7xl md:text-8xl lg:text-9xl"
                   data-testid="hero-title"
                 >
                   {slide.title}
