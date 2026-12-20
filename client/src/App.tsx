@@ -26,6 +26,7 @@ import DocsPage from "@/pages/DocsPage";
 import FullDocumentation from "@/pages/FullDocumentation";
 import LearnMore from "@/pages/LearnMore";
 import About from "@/pages/About";
+import Founder from "@/pages/Founder";
 import Contact from "@/pages/Contact";
 import ApiDocs from "@/pages/ApiDocs";
 import MerchantLogin from "@/pages/MerchantLogin";
@@ -56,6 +57,7 @@ function Router() {
       <Route path="/documentation" component={FullDocumentation} />
       <Route path="/learn-more" component={LearnMore} />
       <Route path="/about" component={About} />
+      <Route path="/founder" component={Founder} />
       <Route path="/contact" component={Contact} />
       <Route path="/api-docs" component={ApiDocs} />
       <Route path="/merchant/login" component={MerchantLogin} />

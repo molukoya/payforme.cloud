@@ -1,0 +1,16 @@
+User-agent: *
+Allow: /
+Disallow: /api/
+Disallow: /admin/
+Disallow: /merchant/dashboard
+Disallow: /merchant/settings
+Disallow: /merchant/subscription
+Disallow: /merchant/reset-password
+Disallow: /pay/
+Disallow: /cart
+Disallow: /order-history
+Disallow: /payment-request
+Disallow: /payment-sent
+Disallow: /payment-success
+
+Sitemap: https://payforme.cloud/sitemap.xml
