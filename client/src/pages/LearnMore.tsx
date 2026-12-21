@@ -8,7 +8,7 @@ import { Button } from "@/components/ui/button";
 const features = [
   { icon: Link2, title: "A secure link for the payer", body: "The payer gets the order by email or text message, with every item and the total, before they pay." },
   { icon: UserX, title: "No account for the payer", body: "They open the link, check the order and pay. Nothing to sign up for, nothing to download." },
-  { icon: CreditCard, title: "Card payments by Stripe", body: "Payments are processed by Stripe. Card details never touch the store or Payforme’s servers." },
+  { icon: CreditCard, title: "Your own payment provider", body: "Payments run through the store’s own payment provider. Card details never touch the store or Payforme’s servers." },
   { icon: ShieldCheck, title: "Merchant dashboard", body: "See every request, its status and payouts in one place, and cancel requests that are no longer needed." },
 ];
 

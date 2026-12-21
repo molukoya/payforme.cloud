@@ -129,7 +129,7 @@ export default function FullDocumentation() {
                         </tr>
                         <tr className="border-b">
                           <td className="py-2 px-4"><code className="bg-success-tint  px-2 py-1 rounded text-success ">paid</code></td>
-                          <td className="py-2 px-4 text-muted-foreground">Payment successfully completed via Stripe</td>
+                          <td className="py-2 px-4 text-muted-foreground">Payment successfully completed</td>
                         </tr>
                         <tr className="border-b">
                           <td className="py-2 px-4"><code className="bg-warning-tint  px-2 py-1 rounded text-warning ">refunded</code></td>
@@ -184,7 +184,7 @@ export default function FullDocumentation() {
                       <div className="flex-shrink-0 w-10 h-10 rounded-full bg-primary text-primary-foreground flex items-center justify-center font-bold">4</div>
                       <div>
                         <h3 className="font-semibold">Payer Completes Payment</h3>
-                        <p className="text-muted-foreground">Review items, enter card details via Stripe - no account creation required</p>
+                        <p className="text-muted-foreground">Review items, enter card details securely - no account creation required</p>
                       </div>
                     </div>
                     <div className="flex items-start gap-4">
@@ -519,7 +519,7 @@ Content-Type: application/json
                   <CardContent className="py-6">
                     <h3 className="font-semibold mb-4">Payment Security</h3>
                     <ul className="space-y-2 text-sm text-muted-foreground">
-                      <li>PCI Compliance - Processing via Stripe (PCI DSS Level 1)</li>
+                      <li>PCI Compliance - card processing by a PCI DSS Level 1 payment provider</li>
                       <li>No Card Storage - Payforme never stores card numbers</li>
                       <li>Payment Intent Verification - Server-side validation</li>
                       <li>Secure Payment Links - Unique, time-limited URLs</li>

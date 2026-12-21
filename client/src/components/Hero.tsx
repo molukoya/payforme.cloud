@@ -20,7 +20,7 @@ const slides = [
   {
     image: slideImage3,
     title: "Get paid directly",
-    subtitle: "Card payments by Stripe",
+    subtitle: "Card payments by your own provider",
   },
 ];
 

@@ -8,7 +8,7 @@ const perks = [
   { icon: Truck, title: "Free shipping", body: "On orders over $75", tone: "bg-primary-tint text-primary" },
   { icon: RotateCcw, title: "30-day returns", body: "Free and easy", tone: "bg-brand-cyan-tint text-brand-cyan" },
   { icon: Gift, title: "Ask someone to pay", body: "With Payforme at checkout", tone: "bg-brand-pink-tint text-brand-pink" },
-  { icon: ShieldCheck, title: "Secure checkout", body: "Cards handled by Stripe", tone: "bg-success-tint text-success" },
+  { icon: ShieldCheck, title: "Secure checkout", body: "Cards handled by a secure payment provider", tone: "bg-success-tint text-success" },
 ];
 
 export default function StoreHome() {

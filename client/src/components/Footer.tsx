@@ -74,7 +74,7 @@ export default function Footer() {
 
         <div className="mt-12 flex flex-col gap-2 border-t pt-8 text-sm text-muted-foreground sm:flex-row sm:justify-between">
           <p>© {currentYear} Payforme</p>
-          <p>Card payments are processed by Stripe.</p>
+          <p>Card payments run through each store’s own payment provider.</p>
         </div>
       </div>
     </footer>

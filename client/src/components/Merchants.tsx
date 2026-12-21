@@ -15,7 +15,7 @@ export default function Merchants() {
         <div>
           <h2 className="text-4xl text-white sm:text-5xl">One API call for merchants</h2>
           <p className="mt-4 text-lg leading-relaxed text-subtle">
-            Add Payforme next to your current checkout. Payers pay by card through Stripe, and you see every request
+            Add Payforme next to your current checkout. Payers pay by card through your own payment provider, and you see every request
             in your merchant dashboard.
           </p>
           <ul className="mt-7 space-y-3 text-[15px] text-white/85">

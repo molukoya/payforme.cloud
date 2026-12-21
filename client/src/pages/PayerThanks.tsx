@@ -51,7 +51,7 @@ export default function PayerThanks() {
                 </div>
               </>
             )}
-            <p className="mt-6 text-[13px] text-muted-foreground">A receipt is on its way to the email you entered. Your card was handled by Stripe; the store never saw it.</p>
+            <p className="mt-6 text-[13px] text-muted-foreground">A receipt is on its way to the email you entered. Your card was handled by a secure payment provider; the store never saw it.</p>
             <Link href="/" className="mt-6 inline-flex h-11 items-center rounded-[10px] border px-5 text-sm font-semibold">
               What is Payforme?
             </Link>
