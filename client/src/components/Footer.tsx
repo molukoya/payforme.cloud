@@ -41,9 +41,9 @@ export default function Footer() {
 
   return (
     <footer className="w-full border-t bg-surface">
-      <div className="mx-auto max-w-6xl px-5 py-14 sm:px-8">
-        <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-[1.4fr_repeat(4,1fr)]">
-          <div>
+      <div className="mx-auto max-w-6xl px-5 py-10 sm:px-8 sm:py-14">
+        <div className="grid grid-cols-2 gap-8 sm:gap-10 lg:grid-cols-[1.4fr_repeat(4,1fr)]">
+          <div className="col-span-2 lg:col-span-1">
             <Link href="/" className="mb-4 inline-flex" aria-label="Payforme home">
               <Logo markClassName="h-8 w-8" wordmarkClassName="text-xl" />
             </Link>

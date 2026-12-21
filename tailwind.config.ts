@@ -64,7 +64,14 @@ export default {
           foreground: "hsl(var(--warning-foreground) / <alpha-value>)",
           tint: "hsl(var(--warning-tint) / <alpha-value>)",
         },
-        "brand-pink": "hsl(var(--brand-pink) / <alpha-value>)",
+        "brand-pink": {
+          DEFAULT: "hsl(var(--brand-pink) / <alpha-value>)",
+          tint: "hsl(var(--pink-tint) / <alpha-value>)",
+        },
+        "brand-cyan": {
+          DEFAULT: "hsl(var(--cyan) / <alpha-value>)",
+          tint: "hsl(var(--cyan-tint) / <alpha-value>)",
+        },
         subtle: "hsl(var(--subtle) / <alpha-value>)",
         surface: "hsl(var(--surface) / <alpha-value>)",
         ring: "hsl(var(--ring) / <alpha-value>)",

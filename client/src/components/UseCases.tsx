@@ -2,41 +2,42 @@ import { Users, Gift, Briefcase, HeartHandshake } from "lucide-react";
 import bagsPhoto from "@assets/stock_images/shopper_with_bags.jpg";
 
 const cases = [
-  { icon: Users, quote: "“Mum, can you get this?”", body: "Teens shop. Parents see the order and pay." },
-  { icon: Gift, quote: "“Here’s what I’d love.”", body: "No more guessing gifts. Givers pay for the exact item." },
-  { icon: Briefcase, quote: "“Expense this, please.”", body: "Staff pick it. The company card pays. No reimbursement." },
-  { icon: HeartHandshake, quote: "“Can you cover this one?”", body: "Friends and partners pay for each other in one tap." },
+  { icon: Users, title: "Parents", quote: "“Mum, can you get this?”", body: "Teens shop. Parents see the order and pay.", card: "bg-primary-tint", icon_: "bg-primary" },
+  { icon: Gift, title: "Gifts", quote: "“Here’s what I’d love.”", body: "Givers pay for the exact item.", card: "bg-brand-pink-tint", icon_: "bg-brand-pink" },
+  { icon: Briefcase, title: "Work", quote: "“Expense this, please.”", body: "Staff pick it. The company card pays.", card: "bg-brand-cyan-tint", icon_: "bg-brand-cyan" },
+  { icon: HeartHandshake, title: "Friends", quote: "“Can you cover this one?”", body: "Partners and friends pay in one tap.", card: "bg-success-tint", icon_: "bg-success" },
 ];
 
 export default function UseCases() {
   return (
-    <section className="py-20 md:py-24">
+    <section className="bg-background py-14 md:py-24">
       <div className="mx-auto max-w-6xl px-5 sm:px-8">
-        <h2 className="text-center text-3xl sm:text-4xl">Made for real life</h2>
-        <p className="mt-3 text-center text-lg text-muted-foreground">Sales a normal checkout loses.</p>
-        <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-          {cases.map(({ icon: Icon, quote, body }) => (
-            <div key={quote} className="rounded-2xl border p-6">
-              <div className="mb-4 grid h-10 w-10 place-items-center rounded-[10px] bg-primary-tint">
-                <Icon className="h-5 w-5 text-primary-dark" />
+        <h2 className="text-center text-4xl text-gradient-brand sm:text-5xl md:text-6xl">Made for real life</h2>
+        <p className="mt-3 text-center text-lg font-semibold text-foreground">Sales a normal checkout loses.</p>
+        <div className="mt-8 grid grid-cols-2 gap-3 md:mt-12 lg:grid-cols-4 lg:gap-5">
+          {cases.map(({ icon: Icon, title, quote, body, card, icon_ }) => (
+            <div key={title} className={`rounded-2xl p-4 md:p-6 ${card}`} data-testid={`card-usecase-${title.toLowerCase()}`}>
+              <div className={`mb-3 grid h-10 w-10 place-items-center rounded-xl text-white md:mb-4 ${icon_}`}>
+                <Icon className="h-5 w-5" />
               </div>
-              <p className="mb-2 font-semibold leading-snug">{quote}</p>
-              <p className="text-sm leading-relaxed text-muted-foreground">{body}</p>
+              <h3 className="text-lg md:text-xl">{title}</h3>
+              <p className="mt-1 font-serif italic text-muted-foreground">{quote}</p>
+              <p className="mt-2 hidden text-sm leading-relaxed text-muted-foreground sm:block">{body}</p>
             </div>
           ))}
         </div>
 
-        <div className="mt-14 grid overflow-hidden rounded-3xl border md:grid-cols-2">
+        <div className="mt-14 hidden overflow-hidden rounded-3xl border md:grid md:grid-cols-2">
           <img
             src={bagsPhoto}
             alt="Shopper carrying shopping bags"
-            className="h-60 w-full object-cover md:h-full md:min-h-[340px]"
+            className="h-full min-h-[340px] w-full object-cover"
             loading="lazy"
             width={900}
             height={534}
           />
-          <div className="flex flex-col justify-center bg-card p-8 md:p-12">
-            <h3 className="mb-3 text-2xl font-extrabold sm:text-[1.75rem]">No card? No problem.</h3>
+          <div className="flex flex-col justify-center bg-gradient-to-br from-primary-tint to-brand-pink-tint p-12">
+            <h3 className="mb-3 text-3xl">No card? No problem.</h3>
             <p className="text-lg leading-relaxed text-muted-foreground">
               Teens, gift-givers and employees often can’t pay with their own card. Payforme turns those abandoned
               carts into paid orders.
