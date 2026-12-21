@@ -52,13 +52,13 @@ type LogoProps = {
   className?: string;
   markClassName?: string;
   wordmarkClassName?: string;
-  /** Use on dark backgrounds: lighter violet on "for". */
+  /** Use on dark backgrounds: light violet on "for". */
   onDark?: boolean;
 };
 
 /**
  * Mark + "Payforme" wordmark. "Pay" and "me" follow the parent text color (use text-white on dark);
- * "for" is brand violet so the name reads as "Pay for me".
+ * "for" is midnight violet (#4c1d95) so the name reads as "Pay for me".
  */
 export function Logo({
   className,
@@ -77,7 +77,7 @@ export function Logo({
       >
         Pay
         <span
-          className={cn("px-[0.04em]", onDark ? "text-[#b794ff]" : "text-primary")}
+          className={cn("px-[0.04em]", onDark ? "text-[#c4b5fd]" : "text-[#4c1d95]")}
         >
           for
         </span>
