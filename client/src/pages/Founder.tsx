@@ -33,8 +33,8 @@ export default function Founder() {
       <Header />
       <main className="pt-20">
         <section className="w-full bg-gradient-to-b from-primary/10 to-background px-4 py-14 sm:px-6 md:py-20 lg:px-8">
-          <div className="mx-auto grid max-w-5xl items-center gap-10 text-center md:grid-cols-[320px_1fr] md:gap-14 md:text-left">
-            <div className="mx-auto w-56 rounded-full gradient-primary p-1.5 shadow-xl md:w-80">
+          <div className="mx-auto grid max-w-5xl items-center gap-10 text-center md:grid-cols-[256px_1fr] md:gap-14 md:text-left">
+            <div className="mx-auto w-[180px] rounded-full gradient-primary p-1.5 shadow-xl md:w-64">
               <img
                 src={founder.photo}
                 alt={founder.photoAlt}
