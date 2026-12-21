@@ -385,7 +385,7 @@ function PayerCheckoutContent() {
             )}
 
             <p className="flex items-center justify-center gap-1.5 text-xs text-muted-foreground">
-              <Shield className="h-3.5 w-3.5" /> Card handled by Stripe. The store never sees your card.
+              <Shield className="h-3.5 w-3.5" /> Card handled by a secure payment provider. The store never sees your card.
             </p>
           </form>
         </div>

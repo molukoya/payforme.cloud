@@ -15,7 +15,7 @@ const sections = [
   },
   {
     title: "How it’s built",
-    body: "Card payments run on Stripe, so card details go straight to Stripe and never touch the store or Payforme’s servers. Merchants add Payforme with one API call and track every request in their dashboard.",
+    body: "Card payments run through each store’s own payment provider, so card details go straight to the provider and never touch the store or Payforme’s servers. Merchants add Payforme with one API call and track every request in their dashboard.",
   },
 ];
 
