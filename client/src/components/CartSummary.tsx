@@ -91,7 +91,7 @@ export default function CartSummary({ items, onUpdateQuantity, onRemoveItem, onC
                       <Plus className="h-3 w-3" />
                     </Button>
                   </div>
-                  <span className="text-xl font-bold text-gradient-primary" data-testid={`text-item-total-${item.id}`}>
+                  <span className="text-xl font-bold text-foreground" data-testid={`text-item-total-${item.id}`}>
                     ${(item.price * item.quantity).toFixed(2)}
                   </span>
                 </div>
@@ -101,7 +101,7 @@ export default function CartSummary({ items, onUpdateQuantity, onRemoveItem, onC
         ))}
       </div>
 
-      <Card className="border-2 border-primary/20 bg-gradient-to-br from-primary/5 to-secondary/5 p-8">
+      <Card className="border-2 border-border bg-primary-tint p-8">
         <div className="space-y-4">
           <div className="flex justify-between text-lg">
             <span className="text-muted-foreground">Subtotal</span>
@@ -114,7 +114,7 @@ export default function CartSummary({ items, onUpdateQuantity, onRemoveItem, onC
           <div className="border-t-2 pt-4">
             <div className="flex justify-between">
               <span className="text-2xl font-bold">Total</span>
-              <span className="text-3xl font-bold text-gradient-primary" data-testid="text-total">
+              <span className="text-3xl font-bold text-foreground" data-testid="text-total">
                 ${total.toFixed(2)}
               </span>
             </div>

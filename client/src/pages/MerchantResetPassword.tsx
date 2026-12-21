@@ -69,8 +69,8 @@ export default function MerchantResetPassword() {
         <Header />
         <main className="container mx-auto flex min-h-[80vh] items-center justify-center px-4 py-12">
           <Card className="w-full max-w-md border-2 p-8 text-center">
-            <div className="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-full bg-green-100">
-              <CheckCircle className="h-8 w-8 text-green-600" />
+            <div className="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-full bg-success-tint">
+              <CheckCircle className="h-8 w-8 text-success" />
             </div>
             <h1 className="text-2xl font-bold">Password Reset Complete</h1>
             <p className="mt-2 text-muted-foreground">
@@ -97,7 +97,7 @@ export default function MerchantResetPassword() {
         <Header />
         <main className="container mx-auto flex min-h-[80vh] items-center justify-center px-4 py-12">
           <Card className="w-full max-w-md border-2 p-8 text-center">
-            <div className="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-full bg-destructive/10">
+            <div className="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-full bg-destructive-tint">
               <AlertCircle className="h-8 w-8 text-destructive" />
             </div>
             <h1 className="text-2xl font-bold">Invalid Reset Link</h1>
@@ -134,7 +134,7 @@ export default function MerchantResetPassword() {
       <main className="container mx-auto flex min-h-[80vh] items-center justify-center px-4 py-12">
         <Card className="w-full max-w-md border-2 p-8">
           <div className="mb-8 text-center">
-            <div className="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-2xl bg-gradient-to-br from-primary to-secondary">
+            <div className="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-2xl bg-primary">
               <KeyRound className="h-8 w-8 text-white" />
             </div>
             <h1 className="text-2xl font-bold">Reset Your Password</h1>

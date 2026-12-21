@@ -13,7 +13,7 @@ export default function DocsPage() {
       <main className="pt-24 pb-12">
         <APIDocs />
         <div className="container mx-auto px-4 mt-12">
-          <Card className="bg-gradient-to-r from-primary/10 to-accent/10 border-primary/20">
+          <Card className="bg-primary-tint border-border">
             <CardHeader>
               <CardTitle className="flex items-center gap-2 text-2xl">
                 <BookOpen className="h-6 w-6 text-primary" />
@@ -26,7 +26,7 @@ export default function DocsPage() {
             <CardContent>
               <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-4 mb-6">
                 <div className="flex items-start gap-3">
-                  <div className="rounded-lg bg-primary/10 p-2">
+                  <div className="rounded-lg bg-primary-tint p-2">
                     <FileText className="h-5 w-5 text-primary" />
                   </div>
                   <div>
@@ -35,7 +35,7 @@ export default function DocsPage() {
                   </div>
                 </div>
                 <div className="flex items-start gap-3">
-                  <div className="rounded-lg bg-primary/10 p-2">
+                  <div className="rounded-lg bg-primary-tint p-2">
                     <FileText className="h-5 w-5 text-primary" />
                   </div>
                   <div>
@@ -44,7 +44,7 @@ export default function DocsPage() {
                   </div>
                 </div>
                 <div className="flex items-start gap-3">
-                  <div className="rounded-lg bg-primary/10 p-2">
+                  <div className="rounded-lg bg-primary-tint p-2">
                     <FileText className="h-5 w-5 text-primary" />
                   </div>
                   <div>
@@ -53,7 +53,7 @@ export default function DocsPage() {
                   </div>
                 </div>
                 <div className="flex items-start gap-3">
-                  <div className="rounded-lg bg-primary/10 p-2">
+                  <div className="rounded-lg bg-primary-tint p-2">
                     <FileText className="h-5 w-5 text-primary" />
                   </div>
                   <div>

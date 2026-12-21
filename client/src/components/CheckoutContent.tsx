@@ -149,8 +149,8 @@ export default function CheckoutContent({
   return (
     <div className="grid gap-8 lg:grid-cols-[480px,1fr]">
       <div className="order-1 lg:order-1">
-        <Card className="border p-6 sticky top-24">
-          <h2 className="mb-6 text-xl font-bold">Order summary</h2>
+        <Card className="sticky top-6 rounded-2xl border p-6">
+          <h2 className="mb-6 text-xl">Order summary</h2>
           
           <div className="space-y-4 mb-6">
             {items.map((item) => (
@@ -225,24 +225,24 @@ export default function CheckoutContent({
         <Tabs value={paymentMethod} onValueChange={(v) => setPaymentMethod(v as "payforme" | "stripe")}>
           <TabsList className="grid w-full grid-cols-2 h-12" data-testid="tabs-payment-method">
             <TabsTrigger value="payforme" className="text-base" data-testid="tab-payforme">
-              Payforme
+              Send to payer
             </TabsTrigger>
             <TabsTrigger value="stripe" className="text-base" data-testid="tab-stripe">
               <CreditCard className="mr-2 h-4 w-4" />
-              Credit Card
+              Pay by card
             </TabsTrigger>
           </TabsList>
 
           <TabsContent value="payforme" className="mt-6">
-            <Card className="border p-8">
-              <h2 className="mb-6 text-2xl font-bold">Who's paying?</h2>
-              <p className="mb-6 text-muted-foreground">
-                Send this order to someone else to complete the payment for you.
+            <Card className="rounded-2xl border p-6 sm:p-8">
+              <h2 className="text-2xl sm:text-[1.75rem]">Who’s paying?</h2>
+              <p className="mb-6 mt-1.5 text-muted-foreground">
+                We’ll send them a secure link to review and pay.
               </p>
 
               <form onSubmit={handlePayformeSubmit} className="space-y-6">
                 <div className="space-y-4">
-                  <Label className="text-base font-semibold">How should we contact them?</Label>
+                  <Label className="text-base font-semibold">Send the request by</Label>
                   <RadioGroup
                     value={contactType}
                     onValueChange={(v) => setContactType(v as "email" | "phone")}
@@ -259,7 +259,7 @@ export default function CheckoutContent({
                       <RadioGroupItem value="phone" id="contact-phone" data-testid="radio-phone" />
                       <Label htmlFor="contact-phone" className="flex items-center gap-2 cursor-pointer">
                         <Phone className="h-4 w-4" />
-                        SMS
+                        Text message
                       </Label>
                     </div>
                   </RadioGroup>
@@ -267,7 +267,7 @@ export default function CheckoutContent({
 
                 <div className="space-y-2">
                   <Label htmlFor="payer-contact" className="text-base font-semibold">
-                    Payer's {contactType === "email" ? "Email" : "Phone Number"}
+                    Payer’s {contactType === "email" ? "email" : "phone number"}
                   </Label>
                   <Input
                     id="payer-contact"
@@ -282,7 +282,7 @@ export default function CheckoutContent({
 
                 <div className="space-y-2">
                   <Label htmlFor="buyer-email" className="text-base font-semibold">
-                    Your Email (for updates)
+                    Your email, for updates
                   </Label>
                   <Input
                     id="buyer-email"
@@ -298,7 +298,7 @@ export default function CheckoutContent({
                 <Button
                   type="submit"
                   size="lg"
-                  className="w-full"
+                  className="h-12 w-full rounded-[10px] text-base"
                   disabled={isProcessing}
                   data-testid="button-send-request"
                 >
@@ -309,7 +309,7 @@ export default function CheckoutContent({
                     </>
                   ) : (
                     <>
-                      Send Payment Request <ArrowRight className="ml-2 h-5 w-5" />
+                      Send payment request <ArrowRight className="ml-2 h-5 w-5" />
                     </>
                   )}
                 </Button>
@@ -318,8 +318,8 @@ export default function CheckoutContent({
           </TabsContent>
 
           <TabsContent value="stripe" className="mt-6">
-            <Card className="border p-8">
-              <h2 className="mb-6 text-2xl font-bold">Card payment</h2>
+            <Card className="rounded-2xl border p-6 sm:p-8">
+              <h2 className="mb-6 text-2xl">Card payment</h2>
               <form onSubmit={handleStripeSubmit} className="space-y-6">
                 <div className="space-y-2">
                   <Label htmlFor="stripe-email">Email</Label>
@@ -374,7 +374,7 @@ export default function CheckoutContent({
                 <Button
                   type="submit"
                   size="lg"
-                  className="w-full"
+                  className="h-12 w-full rounded-[10px] text-base"
                   disabled={isProcessing || !stripe}
                   data-testid="button-pay-stripe"
                 >

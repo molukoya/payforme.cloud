@@ -92,18 +92,18 @@ export default function PaymentRequestForm({ total, onSubmit }: PaymentRequestFo
           />
         </div>
 
-        <Card className="border-2 border-primary/20 bg-gradient-to-br from-primary/5 to-secondary/5 p-6">
+        <Card className="border-2 border-border bg-primary-tint p-6">
           <div className="flex items-center justify-between">
             <span className="text-xl font-semibold">Total Amount</span>
-            <span className="text-4xl font-bold text-gradient-primary" data-testid="text-total-amount">
+            <span className="text-4xl font-bold text-foreground" data-testid="text-total-amount">
               ${total.toFixed(2)}
             </span>
           </div>
         </Card>
 
-        <div className="flex items-center justify-center gap-3 rounded-xl border-2 border-success/20 bg-success/5 p-4 text-success">
+        <div className="flex items-center justify-center gap-3 rounded-xl border-2 border-border bg-success-tint p-4 text-success">
           <Shield className="h-6 w-6" />
-          <span className="font-semibold">Secured by bank-level encryption</span>
+          <span className="font-semibold">Card handled by Stripe. The store never sees it.</span>
         </div>
 
         <Button 

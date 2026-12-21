@@ -52,7 +52,7 @@ export default function OrderHistory() {
       case "paid":
         return "bg-success text-success-foreground";
       case "pending":
-        return "bg-accent text-accent-foreground";
+        return "bg-primary text-accent-foreground";
       case "expired":
       case "cancelled":
         return "bg-destructive text-destructive-foreground";
@@ -71,7 +71,7 @@ export default function OrderHistory() {
       <div className="flex min-h-[80vh] items-center justify-center p-6">
         <Card className="w-full max-w-md border-2 p-8 md:p-12">
           <div className="mb-8 flex flex-col items-center">
-            <div className="mb-6 flex h-20 w-20 items-center justify-center rounded-2xl bg-gradient-to-br from-primary to-secondary">
+            <div className="mb-6 flex h-20 w-20 items-center justify-center rounded-2xl bg-primary">
               <Lock className="h-10 w-10 text-white" />
             </div>
             <h2 className="mb-3 text-3xl font-bold">Order History</h2>

@@ -30,9 +30,9 @@ export default function PaymentCompletion({ buyerName, items, total, onComplete 
 
   return (
     <div className="mx-auto max-w-6xl space-y-8 p-6">
-      <Card className="border-2 border-primary/20 bg-gradient-to-r from-primary/5 to-secondary/5 p-8">
+      <Card className="border-2 border-border bg-primary-tint p-8">
         <div className="flex items-center gap-4">
-          <div className="flex h-16 w-16 items-center justify-center rounded-2xl bg-gradient-to-br from-primary to-secondary">
+          <div className="flex h-16 w-16 items-center justify-center rounded-2xl bg-primary">
             <Lock className="h-8 w-8 text-white" />
           </div>
           <div>
@@ -104,7 +104,7 @@ export default function PaymentCompletion({ buyerName, items, total, onComplete 
                 />
               </div>
 
-              <div className="flex items-center justify-center gap-3 rounded-xl border-2 border-success/20 bg-success/5 p-4 text-success">
+              <div className="flex items-center justify-center gap-3 rounded-xl border-2 border-border bg-success-tint p-4 text-success">
                 <Shield className="h-5 w-5" />
                 <span className="font-semibold">Your payment information is secure</span>
               </div>
@@ -112,7 +112,7 @@ export default function PaymentCompletion({ buyerName, items, total, onComplete 
               <Button
                 type="submit"
                 size="lg"
-                className="gradient-accent h-14 w-full rounded-full text-xl"
+                className="bg-primary h-14 w-full rounded-full text-xl"
                 disabled={isProcessing}
                 data-testid="button-complete-payment"
               >
@@ -137,7 +137,7 @@ export default function PaymentCompletion({ buyerName, items, total, onComplete 
               <div className="border-t-2 pt-4">
                 <div className="flex justify-between">
                   <span className="text-xl font-bold">Total</span>
-                  <span className="text-2xl font-bold text-gradient-primary" data-testid="text-order-total">
+                  <span className="text-2xl font-bold text-foreground" data-testid="text-order-total">
                     ${total.toFixed(2)}
                   </span>
                 </div>

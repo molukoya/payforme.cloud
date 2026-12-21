@@ -711,6 +711,34 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
+  // Payer declines a pending payment request (the link itself is the credential)
+  app.post("/api/payment-requests/:id/decline", async (req, res) => {
+    try {
+      const paymentRequest = await storage.getPaymentRequest(req.params.id);
+      if (!paymentRequest) {
+        return res.status(404).json({ error: "Payment request not found" });
+      }
+
+      if (paymentRequest.status !== "pending") {
+        return res.status(400).json({ error: "Only pending requests can be declined" });
+      }
+
+      const reason = "The payer declined this request.";
+      const updated = await storage.cancelPayment(req.params.id, reason);
+
+      emailService.sendCancellationNotification(
+        paymentRequest.buyerEmail,
+        'buyer',
+        reason
+      ).catch(console.error);
+
+      res.json(updated);
+    } catch (error) {
+      console.error("Error declining payment request:", error);
+      res.status(500).json({ error: "Failed to decline payment request" });
+    }
+  });
+
   // Get order history by email and PIN
   app.get("/api/order-history", async (req, res) => {
     try {

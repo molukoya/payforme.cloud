@@ -1,80 +1,71 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useLocation, Link } from "wouter";
-import { Button } from "@/components/ui/button";
-import { Badge } from "@/components/ui/badge";
-import CheckoutContent from "@/components/CheckoutContent";
-import { ArrowLeft } from "lucide-react";
-import sneakersImg from "@assets/generated_images/Demo_store_sneakers_product_66e442f1.png";
-import headphonesImg from "@assets/generated_images/Demo_store_headphones_product_a6aa34ca.png";
-import smartwatchImg from "@assets/generated_images/Demo_store_smartwatch_product_f8d515b1.png";
 import { Elements } from "@stripe/react-stripe-js";
 import { loadStripe } from "@stripe/stripe-js";
+import CheckoutContent from "@/components/CheckoutContent";
+import DemoBar from "@/components/DemoBar";
+import { Button } from "@/components/ui/button";
+import { DEMO_STORE_NAME, cartItems, loadDemoCart, saveDemoCart, type DemoCart } from "@/lib/demoStore";
 import type { PaymentRequestWithItems } from "@shared/schema";
 
 const stripePromise = loadStripe(import.meta.env.VITE_STRIPE_PUBLIC_KEY);
 
 export default function Cart() {
   const [, navigate] = useLocation();
-  const [items, setItems] = useState([
-    { id: 1, name: "Athletic Sneakers", price: 89.99, quantity: 1, image: sneakersImg },
-    { id: 2, name: "Wireless Headphones", price: 149.99, quantity: 2, image: headphonesImg },
-    { id: 3, name: "Smart Watch", price: 199.99, quantity: 1, image: smartwatchImg },
-  ]);
+  const [cart, setCart] = useState<DemoCart>(() => loadDemoCart());
+
+  useEffect(() => saveDemoCart(cart), [cart]);
+
+  const items = cartItems(cart);
 
   const handleUpdateQuantity = (id: number, quantity: number) => {
-    setItems((prev) => prev.map((item) => (item.id === id ? { ...item, quantity } : item)));
+    setCart((prev) => ({ ...prev, [id]: quantity }));
   };
 
   const handleRemoveItem = (id: number) => {
-    setItems((prev) => prev.filter((item) => item.id !== id));
+    setCart((prev) => {
+      const next = { ...prev };
+      delete next[id];
+      return next;
+    });
   };
 
   const handlePayformeCheckout = (paymentRequest: PaymentRequestWithItems) => {
-    sessionStorage.setItem('lastPaymentRequest', JSON.stringify(paymentRequest));
+    sessionStorage.setItem("lastPaymentRequest", JSON.stringify(paymentRequest));
+    setCart({});
     navigate("/payment-sent");
   };
 
   const handleStripeCheckout = () => {
+    setCart({});
     navigate("/payment-success");
   };
 
   return (
-    <div className="min-h-screen bg-muted/20">
-      <div className="fixed top-4 left-4 z-50">
-        <Link href="/demo-store">
-          <Button 
-            size="icon" 
-            variant="outline" 
-            className="h-12 w-12 rounded-full shadow-lg bg-background/95 backdrop-blur"
-            data-testid="button-back-store"
-          >
-            <ArrowLeft className="h-5 w-5" />
-          </Button>
-        </Link>
-      </div>
+    <div className="min-h-screen bg-surface">
+      <DemoBar backHref="/demo-store" backLabel={`Back to ${DEMO_STORE_NAME}`} note="Checkout with Payforme as a payment option" />
 
-      <div className="border-b-2 border-accent/20 bg-gradient-to-r from-accent/10 to-accent/5 py-3 pt-6">
-        <div className="container mx-auto px-4 text-center">
-          <div className="flex items-center justify-center gap-2">
-            <Badge className="bg-accent">Demo Checkout</Badge>
-            <span className="text-sm text-muted-foreground">
-              Experience Payforme's payment options
-            </span>
+      <main className="mx-auto max-w-6xl px-5 py-10 sm:px-8">
+        <h1 className="mb-8 text-3xl">Checkout</h1>
+        {items.length === 0 ? (
+          <div className="rounded-2xl border bg-card p-12 text-center">
+            <h2 className="mb-2 text-2xl">Your cart is empty</h2>
+            <p className="mb-6 text-muted-foreground">Add a few items from the demo store to try the flow.</p>
+            <Link href="/demo-store">
+              <Button className="h-11 rounded-[10px] px-5" data-testid="button-go-to-store">Go to the store</Button>
+            </Link>
           </div>
-        </div>
-      </div>
-
-      <main className="container mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
-        <h1 className="mb-8 text-3xl font-bold">Checkout</h1>
-        <Elements stripe={stripePromise}>
-          <CheckoutContent
-            items={items}
-            onUpdateQuantity={handleUpdateQuantity}
-            onRemoveItem={handleRemoveItem}
-            onPayformeCheckout={handlePayformeCheckout}
-            onStripeCheckout={handleStripeCheckout}
-          />
-        </Elements>
+        ) : (
+          <Elements stripe={stripePromise}>
+            <CheckoutContent
+              items={items}
+              onUpdateQuantity={handleUpdateQuantity}
+              onRemoveItem={handleRemoveItem}
+              onPayformeCheckout={handlePayformeCheckout}
+              onStripeCheckout={handleStripeCheckout}
+            />
+          </Elements>
+        )}
       </main>
     </div>
   );

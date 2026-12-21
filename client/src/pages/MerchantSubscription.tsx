@@ -127,7 +127,7 @@ export default function MerchantSubscription() {
 
   if (merchantLoading || tiersLoading || subLoading) {
     return (
-      <div className="min-h-screen bg-gradient-to-br from-slate-50 to-blue-50 flex items-center justify-center">
+      <div className="min-h-screen bg-surface flex items-center justify-center">
         <Spinner size="lg" />
       </div>
     );
@@ -148,10 +148,10 @@ export default function MerchantSubscription() {
 
   const getTierColor = (name: string) => {
     switch (name.toLowerCase()) {
-      case 'free': return 'from-slate-500 to-slate-600';
-      case 'entry': return 'from-blue-500 to-blue-600';
-      case 'pro': return 'from-purple-500 to-purple-600';
-      default: return 'from-amber-500 to-amber-600';
+      case 'free': return 'bg-subtle';
+      case 'entry': return 'bg-primary';
+      case 'pro': return 'bg-primary-dark';
+      default: return 'bg-warning';
     }
   };
 
@@ -175,7 +175,7 @@ export default function MerchantSubscription() {
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-slate-50 to-blue-50">
+    <div className="min-h-screen bg-surface">
       <header className="border-b bg-white/80 backdrop-blur-sm sticky top-0 z-10">
         <div className="container mx-auto flex items-center gap-4 px-4 py-4">
           <Button 
@@ -196,12 +196,12 @@ export default function MerchantSubscription() {
 
       <main className="container mx-auto max-w-6xl px-4 py-8">
         {currentSubscription && currentSubscription.status === 'cancelled' && (
-          <Card className="mb-6 border-amber-200 bg-amber-50">
+          <Card className="mb-6 border-border bg-warning-tint">
             <CardContent className="flex items-center gap-3 py-4">
-              <AlertCircle className="h-5 w-5 text-amber-600" />
+              <AlertCircle className="h-5 w-5 text-warning" />
               <div>
-                <p className="font-medium text-amber-800">Subscription Ending</p>
-                <p className="text-sm text-amber-700">
+                <p className="font-medium text-warning">Subscription Ending</p>
+                <p className="text-sm text-warning">
                   Your current plan will be cancelled at the end of your billing period. 
                   Select a new plan below to continue using premium features.
                 </p>
@@ -272,20 +272,20 @@ export default function MerchantSubscription() {
                   key={tier.id} 
                   className={`relative cursor-pointer transition-all hover:shadow-lg ${
                     isSelected ? 'ring-2 ring-primary shadow-lg' : ''
-                  } ${isCurrent ? 'border-green-300' : ''}`}
+                  } ${isCurrent ? 'border-border' : ''}`}
                   onClick={() => setSelectedTier(tier.id)}
                   data-testid={`card-tier-${tier.name}`}
                 >
                   {isCurrent && (
                     <Badge 
-                      className="absolute -top-3 left-1/2 -translate-x-1/2 bg-green-600"
+                      className="absolute -top-3 left-1/2 -translate-x-1/2 bg-success"
                     >
                       Current Plan
                     </Badge>
                   )}
                   
                   <CardHeader className="text-center pb-2">
-                    <div className={`w-14 h-14 mx-auto rounded-full bg-gradient-to-br ${getTierColor(tier.name)} flex items-center justify-center text-white mb-3`}>
+                    <div className={`w-14 h-14 mx-auto rounded-full ${getTierColor(tier.name)} flex items-center justify-center text-white mb-3`}>
                       {getTierIcon(tier.name)}
                     </div>
                     <CardTitle className="text-xl">{tier.displayName}</CardTitle>
@@ -318,7 +318,7 @@ export default function MerchantSubscription() {
                     <div className="space-y-2 text-left">
                       {tier.features.map((feature, idx) => (
                         <div key={idx} className="flex items-start gap-2">
-                          <Check className="h-4 w-4 text-green-600 mt-0.5 shrink-0" />
+                          <Check className="h-4 w-4 text-success mt-0.5 shrink-0" />
                           <span className="text-sm">{feature}</span>
                         </div>
                       ))}
@@ -392,7 +392,7 @@ export default function MerchantSubscription() {
           <div className="mt-8 text-center">
             <Button 
               variant="ghost" 
-              className="text-red-600 hover:text-red-700 hover:bg-red-50"
+              className="text-destructive hover:text-destructive hover:bg-destructive-tint"
               onClick={() => cancelMutation.mutate()}
               disabled={cancelMutation.isPending}
               data-testid="button-cancel-subscription"

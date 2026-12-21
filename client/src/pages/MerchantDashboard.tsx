@@ -185,13 +185,13 @@ echo "Payment URL: " . $result["paymentUrl"];
           </TabsList>
           <TabsContent value="python" className="mt-4">
             <div className="relative">
-              <pre className="rounded-lg bg-slate-900 p-4 text-sm text-slate-100 overflow-x-auto max-h-[400px] overflow-y-auto">
+              <pre className="rounded-lg bg-foreground p-4 text-sm text-subtle overflow-x-auto max-h-[400px] overflow-y-auto">
                 <code>{pythonCode}</code>
               </pre>
               <Button
                 variant="outline"
                 size="sm"
-                className="absolute top-2 right-2 bg-slate-800 border-slate-700 text-slate-200 hover:bg-slate-700"
+                className="absolute top-2 right-2 bg-foreground border-border text-subtle hover:bg-foreground"
                 onClick={() => copyCode(pythonCode, 'python')}
                 data-testid="button-copy-python"
               >
@@ -205,13 +205,13 @@ echo "Payment URL: " . $result["paymentUrl"];
           </TabsContent>
           <TabsContent value="php" className="mt-4">
             <div className="relative">
-              <pre className="rounded-lg bg-slate-900 p-4 text-sm text-slate-100 overflow-x-auto max-h-[400px] overflow-y-auto">
+              <pre className="rounded-lg bg-foreground p-4 text-sm text-subtle overflow-x-auto max-h-[400px] overflow-y-auto">
                 <code>{phpCode}</code>
               </pre>
               <Button
                 variant="outline"
                 size="sm"
-                className="absolute top-2 right-2 bg-slate-800 border-slate-700 text-slate-200 hover:bg-slate-700"
+                className="absolute top-2 right-2 bg-foreground border-border text-subtle hover:bg-foreground"
                 onClick={() => copyCode(phpCode, 'php')}
                 data-testid="button-copy-php"
               >
@@ -383,7 +383,7 @@ export default function MerchantDashboard() {
               <Clock className="h-4 w-4 text-muted-foreground" />
             </CardHeader>
             <CardContent>
-              <div className="text-2xl font-bold text-amber-600">
+              <div className="text-2xl font-bold text-warning">
                 {stats?.pendingPayments || 0}
               </div>
               <p className="text-xs text-muted-foreground">
@@ -450,7 +450,7 @@ export default function MerchantDashboard() {
             <CardContent>
               {profile.hasStripeSecretKey ? (
                 <div className="flex items-center gap-2">
-                  <Badge variant="default" className="bg-green-600">
+                  <Badge variant="default" className="bg-success">
                     <CheckCircle className="mr-1 h-3 w-3" />
                     Connected
                   </Badge>
@@ -486,7 +486,7 @@ export default function MerchantDashboard() {
             {subscription ? (
               <div className="flex items-center justify-between">
                 <div className="flex items-center gap-4">
-                  <div className="w-12 h-12 rounded-full bg-gradient-to-br from-primary to-primary/60 flex items-center justify-center text-white">
+                  <div className="w-12 h-12 rounded-full bg-primary flex items-center justify-center text-white">
                     <Crown className="h-6 w-6" />
                   </div>
                   <div>

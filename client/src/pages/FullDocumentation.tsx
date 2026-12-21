@@ -128,19 +128,19 @@ export default function FullDocumentation() {
                           <td className="py-2 px-4 text-muted-foreground">Payment request created, awaiting payer action</td>
                         </tr>
                         <tr className="border-b">
-                          <td className="py-2 px-4"><code className="bg-green-100 dark:bg-green-900 px-2 py-1 rounded text-green-800 dark:text-green-200">paid</code></td>
+                          <td className="py-2 px-4"><code className="bg-success-tint  px-2 py-1 rounded text-success ">paid</code></td>
                           <td className="py-2 px-4 text-muted-foreground">Payment successfully completed via Stripe</td>
                         </tr>
                         <tr className="border-b">
-                          <td className="py-2 px-4"><code className="bg-yellow-100 dark:bg-yellow-900 px-2 py-1 rounded text-yellow-800 dark:text-yellow-200">refunded</code></td>
+                          <td className="py-2 px-4"><code className="bg-warning-tint  px-2 py-1 rounded text-warning ">refunded</code></td>
                           <td className="py-2 px-4 text-muted-foreground">Full refund issued by merchant</td>
                         </tr>
                         <tr className="border-b">
-                          <td className="py-2 px-4"><code className="bg-yellow-100 dark:bg-yellow-900 px-2 py-1 rounded text-yellow-800 dark:text-yellow-200">partially_refunded</code></td>
+                          <td className="py-2 px-4"><code className="bg-warning-tint  px-2 py-1 rounded text-warning ">partially_refunded</code></td>
                           <td className="py-2 px-4 text-muted-foreground">Partial refund issued by merchant</td>
                         </tr>
                         <tr>
-                          <td className="py-2 px-4"><code className="bg-red-100 dark:bg-red-900 px-2 py-1 rounded text-red-800 dark:text-red-200">cancelled</code></td>
+                          <td className="py-2 px-4"><code className="bg-destructive-tint  px-2 py-1 rounded text-destructive ">cancelled</code></td>
                           <td className="py-2 px-4 text-muted-foreground">Payment request cancelled before payment</td>
                         </tr>
                       </tbody>
@@ -188,7 +188,7 @@ export default function FullDocumentation() {
                       </div>
                     </div>
                     <div className="flex items-start gap-4">
-                      <div className="flex-shrink-0 w-10 h-10 rounded-full bg-green-600 text-white flex items-center justify-center font-bold">5</div>
+                      <div className="flex-shrink-0 w-10 h-10 rounded-full bg-success text-white flex items-center justify-center font-bold">5</div>
                       <div>
                         <h3 className="font-semibold">Confirmation</h3>
                         <p className="text-muted-foreground">Both parties receive confirmation emails. Buyer can track order using email + PIN</p>
@@ -279,22 +279,22 @@ export default function FullDocumentation() {
                       </thead>
                       <tbody>
                         <tr className="border-b">
-                          <td className="py-2 px-4"><code className="bg-green-100 dark:bg-green-900 px-2 py-0.5 rounded text-green-800 dark:text-green-200">POST</code></td>
+                          <td className="py-2 px-4"><code className="bg-success-tint  px-2 py-0.5 rounded text-success ">POST</code></td>
                           <td className="py-2 px-4 font-mono text-xs">/api/payment-requests</td>
                           <td className="py-2 px-4 text-muted-foreground">Create new payment request</td>
                         </tr>
                         <tr className="border-b">
-                          <td className="py-2 px-4"><code className="bg-blue-100 dark:bg-blue-900 px-2 py-0.5 rounded text-blue-800 dark:text-blue-200">GET</code></td>
+                          <td className="py-2 px-4"><code className="bg-primary-tint  px-2 py-0.5 rounded text-primary ">GET</code></td>
                           <td className="py-2 px-4 font-mono text-xs">/api/payment-requests/:id</td>
                           <td className="py-2 px-4 text-muted-foreground">Get payment request details</td>
                         </tr>
                         <tr className="border-b">
-                          <td className="py-2 px-4"><code className="bg-green-100 dark:bg-green-900 px-2 py-0.5 rounded text-green-800 dark:text-green-200">POST</code></td>
+                          <td className="py-2 px-4"><code className="bg-success-tint  px-2 py-0.5 rounded text-success ">POST</code></td>
                           <td className="py-2 px-4 font-mono text-xs">/api/payment-requests/:id/create-payment-intent</td>
                           <td className="py-2 px-4 text-muted-foreground">Create Stripe payment intent</td>
                         </tr>
                         <tr>
-                          <td className="py-2 px-4"><code className="bg-green-100 dark:bg-green-900 px-2 py-0.5 rounded text-green-800 dark:text-green-200">POST</code></td>
+                          <td className="py-2 px-4"><code className="bg-success-tint  px-2 py-0.5 rounded text-success ">POST</code></td>
                           <td className="py-2 px-4 font-mono text-xs">/api/payment-requests/:id/mark-paid</td>
                           <td className="py-2 px-4 text-muted-foreground">Mark payment as complete</td>
                         </tr>
@@ -318,37 +318,37 @@ export default function FullDocumentation() {
                       </thead>
                       <tbody>
                         <tr className="border-b">
-                          <td className="py-2 px-4"><code className="bg-green-100 dark:bg-green-900 px-2 py-0.5 rounded text-green-800 dark:text-green-200">POST</code></td>
+                          <td className="py-2 px-4"><code className="bg-success-tint  px-2 py-0.5 rounded text-success ">POST</code></td>
                           <td className="py-2 px-4 font-mono text-xs">/api/merchant/signup</td>
                           <td className="py-2 px-4 text-muted-foreground">Create merchant account</td>
                         </tr>
                         <tr className="border-b">
-                          <td className="py-2 px-4"><code className="bg-green-100 dark:bg-green-900 px-2 py-0.5 rounded text-green-800 dark:text-green-200">POST</code></td>
+                          <td className="py-2 px-4"><code className="bg-success-tint  px-2 py-0.5 rounded text-success ">POST</code></td>
                           <td className="py-2 px-4 font-mono text-xs">/api/merchant/login</td>
                           <td className="py-2 px-4 text-muted-foreground">Authenticate merchant</td>
                         </tr>
                         <tr className="border-b">
-                          <td className="py-2 px-4"><code className="bg-blue-100 dark:bg-blue-900 px-2 py-0.5 rounded text-blue-800 dark:text-blue-200">GET</code></td>
+                          <td className="py-2 px-4"><code className="bg-primary-tint  px-2 py-0.5 rounded text-primary ">GET</code></td>
                           <td className="py-2 px-4 font-mono text-xs">/api/merchant/me</td>
                           <td className="py-2 px-4 text-muted-foreground">Get current merchant</td>
                         </tr>
                         <tr className="border-b">
-                          <td className="py-2 px-4"><code className="bg-blue-100 dark:bg-blue-900 px-2 py-0.5 rounded text-blue-800 dark:text-blue-200">GET</code></td>
+                          <td className="py-2 px-4"><code className="bg-primary-tint  px-2 py-0.5 rounded text-primary ">GET</code></td>
                           <td className="py-2 px-4 font-mono text-xs">/api/merchant/stats</td>
                           <td className="py-2 px-4 text-muted-foreground">Get merchant statistics</td>
                         </tr>
                         <tr className="border-b">
-                          <td className="py-2 px-4"><code className="bg-blue-100 dark:bg-blue-900 px-2 py-0.5 rounded text-blue-800 dark:text-blue-200">GET</code></td>
+                          <td className="py-2 px-4"><code className="bg-primary-tint  px-2 py-0.5 rounded text-primary ">GET</code></td>
                           <td className="py-2 px-4 font-mono text-xs">/api/merchant/transactions</td>
                           <td className="py-2 px-4 text-muted-foreground">List merchant transactions</td>
                         </tr>
                         <tr className="border-b">
-                          <td className="py-2 px-4"><code className="bg-green-100 dark:bg-green-900 px-2 py-0.5 rounded text-green-800 dark:text-green-200">POST</code></td>
+                          <td className="py-2 px-4"><code className="bg-success-tint  px-2 py-0.5 rounded text-success ">POST</code></td>
                           <td className="py-2 px-4 font-mono text-xs">/api/merchant/transactions/:id/refund</td>
                           <td className="py-2 px-4 text-muted-foreground">Issue refund</td>
                         </tr>
                         <tr>
-                          <td className="py-2 px-4"><code className="bg-green-100 dark:bg-green-900 px-2 py-0.5 rounded text-green-800 dark:text-green-200">POST</code></td>
+                          <td className="py-2 px-4"><code className="bg-success-tint  px-2 py-0.5 rounded text-success ">POST</code></td>
                           <td className="py-2 px-4 font-mono text-xs">/api/merchant/transactions/:id/cancel</td>
                           <td className="py-2 px-4 text-muted-foreground">Cancel transaction</td>
                         </tr>
@@ -361,7 +361,7 @@ export default function FullDocumentation() {
               <Card>
                 <CardContent className="py-6">
                   <h3 className="text-xl font-semibold mb-4">Example: Create Payment Request</h3>
-                  <pre className="bg-slate-100 dark:bg-slate-800 text-slate-900 dark:text-slate-100 p-4 rounded-lg overflow-x-auto text-sm">
+                  <pre className="bg-muted  text-foreground  p-4 rounded-lg overflow-x-auto text-sm">
 {`POST /api/payment-requests
 Content-Type: application/json
 

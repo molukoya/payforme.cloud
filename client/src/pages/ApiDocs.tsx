@@ -7,23 +7,23 @@ export default function ApiDocs() {
   const quickStart = [
     {
       step: "1",
-      title: "Get API Key",
-      description: "Sign up for merchant account and get your API credentials from dashboard.",
+      title: "Create a merchant account",
+      description: "Sign up to see every payment request and its status in your dashboard.",
     },
     {
       step: "2",
-      title: "Install SDK",
-      description: "npm install @payforme/sdk or use our REST API directly.",
+      title: "Send a payment request",
+      description: "POST the cart to /api/payment-requests with the shopper’s email and the payer’s email or phone.",
     },
     {
       step: "3",
-      title: "Initialize Client",
-      description: "Import SDK and configure with your API key and environment.",
+      title: "The payer gets a link",
+      description: "Payforme sends the payer a secure link to review the order and pay by card.",
     },
     {
       step: "4",
-      title: "Create Payment",
-      description: "Call createPaymentRequest() with order details and payer information.",
+      title: "Track the result",
+      description: "Each request shows as pending, paid or cancelled in your dashboard.",
     },
   ];
 
@@ -31,7 +31,7 @@ export default function ApiDocs() {
     <div className="min-h-screen bg-background">
       <Header />
       <main className="pt-20">
-        <section className="relative w-full gradient-primary py-20 md:py-28">
+        <section className="relative w-full bg-primary py-20 md:py-28">
           <div className="container mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             <div className="text-center text-white">
               <h1 className="mb-4 text-5xl font-bold tracking-tight sm:text-6xl md:text-7xl">
@@ -48,7 +48,7 @@ export default function ApiDocs() {
           <div className="container mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             <div className="mb-16 grid gap-8 md:grid-cols-4">
               <Card className="border-2 p-8 text-center hover:border-primary hover-elevate">
-                <div className="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-2xl gradient-primary">
+                <div className="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-2xl bg-primary">
                   <Code className="h-8 w-8 text-white" />
                 </div>
                 <h3 className="mb-2 text-xl font-bold">REST API</h3>
@@ -56,7 +56,7 @@ export default function ApiDocs() {
               </Card>
 
               <Card className="border-2 p-8 text-center hover:border-primary hover-elevate">
-                <div className="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-2xl gradient-primary">
+                <div className="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-2xl bg-primary">
                   <Book className="h-8 w-8 text-white" />
                 </div>
                 <h3 className="mb-2 text-xl font-bold">SDKs</h3>
@@ -64,7 +64,7 @@ export default function ApiDocs() {
               </Card>
 
               <Card className="border-2 p-8 text-center hover:border-primary hover-elevate">
-                <div className="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-2xl gradient-primary">
+                <div className="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-2xl bg-primary">
                   <Zap className="h-8 w-8 text-white" />
                 </div>
                 <h3 className="mb-2 text-xl font-bold">Webhooks</h3>
@@ -72,7 +72,7 @@ export default function ApiDocs() {
               </Card>
 
               <Card className="border-2 p-8 text-center hover:border-primary hover-elevate">
-                <div className="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-2xl gradient-primary">
+                <div className="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-2xl bg-primary">
                   <Shield className="h-8 w-8 text-white" />
                 </div>
                 <h3 className="mb-2 text-xl font-bold">Sandbox</h3>
@@ -97,28 +97,21 @@ export default function ApiDocs() {
               <h2 className="mb-6 text-3xl font-bold">Example Integration</h2>
               <div className="overflow-x-auto rounded-xl bg-card p-6">
                 <pre className="text-sm">
-                  <code>{`// Initialize Payforme
-import Payforme from '@payforme/sdk';
-
-const client = new Payforme({
-  apiKey: process.env.PAYFORME_API_KEY,
-  environment: 'production'
+                  <code>{`// No SDK needed: send the cart to the REST API
+const res = await fetch("https://payforme.cloud/api/payment-requests", {
+  method: "POST",
+  headers: { "Content-Type": "application/json" },
+  body: JSON.stringify({
+    buyerEmail: "ada@example.com",     // the shopper
+    payerContactType: "email",         // or "phone" for a text message
+    payerContact: "parent@example.com",
+    items: [{ name: "Running Shoes", price: 109.99, quantity: 1 }],
+  }),
 });
 
-// Create payment request
-const payment = await client.createPaymentRequest({
-  amount: 99.99,
-  currency: 'USD',
-  orderId: 'order_123',
-  payerEmail: 'parent@example.com',
-  buyerEmail: 'customer@example.com',
-  items: [
-    { name: 'Product', quantity: 1, price: 99.99 }
-  ]
-});
-
-// Send payment link
-console.log('Payment link:', payment.paymentUrl);`}</code>
+const request = await res.json();
+// The payer is emailed a link to:
+console.log(\`https://payforme.cloud/pay/\${request.id}\`);`}</code>
                 </pre>
               </div>
             </Card>
