@@ -47,7 +47,7 @@ function founderBodyHtml(): string {
   return [
     `<div style="max-width:760px;margin:0 auto;padding:112px 24px 64px;font-family:Inter,system-ui,sans-serif;line-height:1.7;color:#1a1530">`,
     `<header>`,
-    `<img src="${e(founder.photo)}" alt="${e(founder.photoAlt)}" width="200" height="200" style="border-radius:24px" />`,
+    `<img src="${e(founder.photo)}" alt="${e(founder.photoAlt)}" width="200" height="200" style="border-radius:50%" />`,
     `<p>${e(founder.jobTitle)}</p>`,
     `<h1>${e(founder.name)}</h1>`,
     `<p>${e(founder.credentials)} · ${e(founder.role)}</p>`,
