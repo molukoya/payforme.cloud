@@ -28,7 +28,9 @@ import {
   Mail,
   Save,
   Loader2,
-  RefreshCw
+  RefreshCw,
+  Send,
+  XCircle
 } from "lucide-react";
 import type { PlatformStats, MerchantPublic, PaymentRequestWithItems, ActivityLog, MerchantSubscription, SubscriptionTier } from "@shared/schema";
 
@@ -161,6 +163,30 @@ export default function AdminDashboard() {
         description: error.message, 
         variant: "destructive" 
       });
+    },
+  });
+
+  type TestEmailResult = { ok: boolean; to?: string; id?: string; error?: string; warnings?: string[] };
+  const [testEmailResult, setTestEmailResult] = useState<TestEmailResult | null>(null);
+
+  const testEmailMutation = useMutation({
+    mutationFn: async (): Promise<TestEmailResult> => {
+      const res = await fetch('/api/admin/test-email', { method: 'POST', credentials: 'include' });
+      let body: TestEmailResult;
+      try {
+        body = await res.json();
+      } catch {
+        body = { ok: false, error: `${res.status}: ${res.statusText}` };
+      }
+      return { ...body, ok: res.ok && body.ok };
+    },
+    onMutate: () => setTestEmailResult(null),
+    onSuccess: (result) => {
+      setTestEmailResult(result);
+      queryClient.invalidateQueries({ queryKey: ['/api/admin/activity-logs?limit=20'] });
+    },
+    onError: (error: Error) => {
+      setTestEmailResult({ ok: false, error: error.message });
     },
   });
 
@@ -619,6 +645,82 @@ export default function AdminDashboard() {
                       )}
                     </Button>
                   </div>
+                </div>
+              </div>
+
+              <div className="flex items-start gap-4 p-4 rounded-lg bg-foreground border border-border">
+                <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-primary flex-shrink-0">
+                  <Send className="h-5 w-5 text-white" />
+                </div>
+                <div className="flex-1 min-w-0">
+                  <Label className="text-white font-medium">Test Email</Label>
+                  <p className="text-sm text-subtle mb-3">
+                    Send a test email to your admin address{(admin as { email?: string | null })?.email ? ` (${(admin as { email?: string | null }).email})` : ''} to check that email sending works
+                  </p>
+                  <Button
+                    variant="outline"
+                    onClick={() => testEmailMutation.mutate()}
+                    disabled={testEmailMutation.isPending}
+                    className="border-primary text-primary hover:bg-primary hover:text-white"
+                    data-testid="button-send-test-email"
+                  >
+                    {testEmailMutation.isPending ? (
+                      <>
+                        <Loader2 className="mr-2 h-4 w-4 animate-spin" />
+                        Sending...
+                      </>
+                    ) : (
+                      <>
+                        <Send className="mr-2 h-4 w-4" />
+                        Send Test Email
+                      </>
+                    )}
+                  </Button>
+                  {testEmailResult && (
+                    <div
+                      role="status"
+                      className={`mt-3 rounded-lg border p-3 text-sm ${
+                        testEmailResult.ok
+                          ? 'border-success/50 bg-success/15 text-white'
+                          : 'border-destructive/60 bg-destructive/15 text-white'
+                      }`}
+                      data-testid={testEmailResult.ok ? 'text-test-email-success' : 'text-test-email-error'}
+                    >
+                      <div className="flex items-start gap-2">
+                        {testEmailResult.ok ? (
+                          <CheckCircle className="mt-0.5 h-4 w-4 flex-shrink-0 text-success" />
+                        ) : (
+                          <XCircle className="mt-0.5 h-4 w-4 flex-shrink-0 text-destructive" />
+                        )}
+                        <div className="min-w-0 break-words">
+                          {testEmailResult.ok ? (
+                            <>
+                              <p className="font-semibold">Test email sent</p>
+                              <p className="mt-1 text-subtle">
+                                Resend accepted it{testEmailResult.to ? <> for <span className="break-words">{testEmailResult.to}</span></> : null}
+                                {testEmailResult.id ? <> (id <code className="break-all text-xs">{testEmailResult.id}</code>)</> : null}.
+                                Check your inbox, and your spam folder if it isn't there in a minute.
+                              </p>
+                            </>
+                          ) : (
+                            <>
+                              <p className="font-semibold">
+                                Test email failed
+                              </p>
+                              <p className="mt-1 break-words">{testEmailResult.error || 'Unknown error'}</p>
+                            </>
+                          )}
+                          {testEmailResult.warnings && testEmailResult.warnings.length > 0 && (
+                            <ul className="mt-2 list-disc pl-4 text-subtle">
+                              {testEmailResult.warnings.map((w) => (
+                                <li key={w}>{w}</li>
+                              ))}
+                            </ul>
+                          )}
+                        </div>
+                      </div>
+                    </div>
+                  )}
                 </div>
               </div>
 

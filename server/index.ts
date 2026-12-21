@@ -2,6 +2,7 @@ import express, { type Request, Response, NextFunction } from "express";
 import cookieParser from "cookie-parser";
 import { registerRoutes } from "./routes";
 import { setupVite, serveStatic, log } from "./vite";
+import { logEmailConfigWarnings } from "./email";
 
 const app = express();
 
@@ -51,6 +52,8 @@ app.use((req, res, next) => {
 });
 
 (async () => {
+  logEmailConfigWarnings();
+
   const server = await registerRoutes(app);
 
   app.use((err: any, _req: Request, res: Response, _next: NextFunction) => {

@@ -471,22 +471,100 @@ export const emailTemplates = {
   },
 };
 
-export async function sendEmail(to: string, subject: string, html: string): Promise<boolean> {
+export type EmailSendResult =
+  | { ok: true; id?: string }
+  | { ok: false; error: string };
+
+const DEFAULT_FROM = 'Payforme <onboarding@resend.dev>';
+
+// Never let the API key end up in a log line or an API response.
+function redactSecrets(text: string): string {
+  const apiKey = process.env.RESEND_API_KEY;
+  let out = text;
+  if (apiKey && apiKey.length > 4) {
+    out = out.split(apiKey).join('[redacted]');
+  }
+  return out.replace(/re_[A-Za-z0-9_]{8,}/g, 're_[redacted]');
+}
+
+function describeError(error: unknown): string {
+  if (!error) return 'Unknown error';
+  if (typeof error === 'string') return redactSecrets(error);
+  const e = error as { name?: string; message?: string; statusCode?: number };
+  const parts = [e.name && e.name !== 'Error' ? e.name : undefined, e.statusCode ? `HTTP ${e.statusCode}` : undefined].filter(Boolean).join(', ');
+  const message = e.message || String(error);
+  return redactSecrets(parts ? `${message} (${parts})` : message);
+}
+
+// Sends an email through Resend and reports what really happened.
+// The Resend SDK does not throw when Resend refuses an email: it returns
+// { data: null, error }. So the returned error must be checked.
+export async function sendEmailDetailed(to: string, subject: string, html: string): Promise<EmailSendResult> {
   try {
     const { client, fromEmail } = getResendClient();
-    
-    await client.emails.send({
-      from: fromEmail || 'Payforme <onboarding@resend.dev>',
+
+    const { data, error } = await client.emails.send({
+      from: fromEmail || DEFAULT_FROM,
       to,
       subject,
       html,
     });
-    
-    console.log(`Email sent successfully to ${to}: ${subject}`);
-    return true;
+
+    if (error) {
+      const message = describeError(error);
+      console.error(`[email] Resend refused email to ${to} ("${subject}"): ${message}`);
+      return { ok: false, error: message };
+    }
+
+    console.log(`[email] Sent to ${to} ("${subject}")${data?.id ? `, Resend id ${data.id}` : ''}`);
+    return { ok: true, id: data?.id };
   } catch (error) {
-    console.error('Failed to send email:', error);
-    return false;
+    const message = describeError(error);
+    console.error(`[email] Failed to send email to ${to} ("${subject}"): ${message}`);
+    return { ok: false, error: message };
+  }
+}
+
+export async function sendEmail(to: string, subject: string, html: string): Promise<boolean> {
+  const result = await sendEmailDetailed(to, subject, html);
+  return result.ok;
+}
+
+// Checks the email settings and returns a list of problems (empty when fine).
+// Never includes the API key itself.
+export function getEmailConfigWarnings(): string[] {
+  const warnings: string[] = [];
+  const apiKey = process.env.RESEND_API_KEY;
+  const from = process.env.RESEND_FROM_EMAIL;
+
+  if (!apiKey) {
+    warnings.push('RESEND_API_KEY is not set, so no emails will be sent.');
+  } else if (!apiKey.startsWith('re_')) {
+    warnings.push('RESEND_API_KEY does not look like a Resend API key (it should start with "re_").');
+  }
+
+  if (!from) {
+    warnings.push(`RESEND_FROM_EMAIL is not set, so emails go out from ${DEFAULT_FROM}, which Resend only delivers to your own Resend account address.`);
+  } else {
+    const match = from.trim().match(/^(?:[^<>]*<\s*([^<>\s]+)\s*>|([^<>\s]+))$/);
+    const address = match ? (match[1] || match[2]) : undefined;
+    if (!address || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(address)) {
+      warnings.push(`RESEND_FROM_EMAIL ("${from}") is not a valid address. Use "name@payforme.cloud" or "Payforme <name@payforme.cloud>".`);
+    } else if (address.toLowerCase().endsWith('@resend.dev')) {
+      warnings.push(`RESEND_FROM_EMAIL uses resend.dev ("${address}"), which only delivers to your own Resend account address. Use an address on your verified domain.`);
+    }
+  }
+
+  return warnings;
+}
+
+export function logEmailConfigWarnings(): void {
+  const warnings = getEmailConfigWarnings();
+  for (const warning of warnings) {
+    console.warn(`[email] WARNING: ${warning}`);
+  }
+  if (warnings.length === 0) {
+    console.log(`[email] Email settings look fine (from: ${process.env.RESEND_FROM_EMAIL}).`);
   }
 }
 
@@ -569,6 +647,22 @@ export const emailService = {
 
   sendCancellationNotification: async (email: string, recipientType: 'buyer' | 'payer', reason: string) => {
     return sendEmail(email, `${recipientType === 'buyer' ? 'Order' : 'Payment Request'} Cancelled`, emailTemplates.cancellationNotification(recipientType, reason));
+  },
+
+  sendTestEmail: async (to: string, adminUsername: string) => {
+    const content = `
+      <h2 style="margin:0 0 16px;color:#18181b;font-size:24px;font-weight:600;">Test email</h2>
+      <p style="margin:0 0 20px;color:#3f3f46;font-size:16px;line-height:1.6;">
+        Hi <strong>${adminUsername}</strong>,
+      </p>
+      <p style="margin:0 0 20px;color:#3f3f46;font-size:16px;line-height:1.6;">
+        This is a test email from the Payforme admin dashboard. If you can read this, email sending is working.
+      </p>
+      <p style="margin:0;color:#71717a;font-size:14px;line-height:1.6;">
+        Sent ${formatDate(new Date())} (server time).
+      </p>
+    `;
+    return sendEmailDetailed(to, 'Payforme test email', getBaseTemplate(content, 'Email sending is working'));
   },
 
   sendGenericEmail: async (to: string, subject: string, htmlContent: string) => {
