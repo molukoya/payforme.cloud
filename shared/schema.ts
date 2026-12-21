@@ -1,5 +1,5 @@
 import { sql } from "drizzle-orm";
-import { pgTable, text, varchar, integer, decimal, timestamp, boolean } from "drizzle-orm/pg-core";
+import { pgTable, text, varchar, integer, decimal, timestamp, boolean, jsonb } from "drizzle-orm/pg-core";
 import { createInsertSchema } from "drizzle-zod";
 import { z } from "zod";
 
@@ -67,6 +67,16 @@ export type InsertAdmin = z.infer<typeof insertAdminSchema>;
 export type Admin = typeof admins.$inferSelect;
 
 // Payment Requests - Core of Payforme system
+export type ShippingAddress = {
+  name: string;
+  line1: string;
+  line2?: string;
+  city: string;
+  region: string;
+  postalCode: string;
+  country: string;
+};
+
 export const paymentRequests = pgTable("payment_requests", {
   id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
   merchantId: varchar("merchant_id").references(() => merchants.id),
@@ -78,6 +88,14 @@ export const paymentRequests = pgTable("payment_requests", {
   tax: decimal("tax", { precision: 10, scale: 2 }).notNull(),
   total: decimal("total", { precision: 10, scale: 2 }).notNull(),
   accessPin: varchar("access_pin", { length: 4 }).notNull(),
+  // Optional checkout details (used by the demo store; old requests leave them empty)
+  orderNumber: varchar("order_number", { length: 12 }),
+  buyerName: text("buyer_name"),
+  payerName: text("payer_name"),
+  payerNote: text("payer_note"),
+  shippingAddress: jsonb("shipping_address").$type<ShippingAddress>(),
+  shippingMethod: text("shipping_method"),
+  shipping: decimal("shipping", { precision: 10, scale: 2 }),
   stripePaymentIntentId: text("stripe_payment_intent_id"),
   stripeRefundId: text("stripe_refund_id"),
   refundedAmount: decimal("refunded_amount", { precision: 10, scale: 2 }),
@@ -88,7 +106,9 @@ export const paymentRequests = pgTable("payment_requests", {
   paidAt: timestamp("paid_at"),
 });
 
-export const insertPaymentRequestSchema = createInsertSchema(paymentRequests).omit({
+export const insertPaymentRequestSchema = createInsertSchema(paymentRequests, {
+  shippingAddress: () => z.custom<ShippingAddress>().nullable().optional(),
+}).omit({
   id: true,
   createdAt: true,
   paidAt: true,

@@ -44,6 +44,21 @@ const createPaymentRequestBodySchema = z.object({
     image: z.string().optional(),
   })),
   merchantId: z.string().optional(),
+  // Optional checkout details
+  buyerName: z.string().trim().max(80).optional(),
+  payerName: z.string().trim().max(80).optional(),
+  payerNote: z.string().trim().max(500).optional(),
+  shippingAddress: z.object({
+    name: z.string().trim().min(1).max(120),
+    line1: z.string().trim().min(1).max(200),
+    line2: z.string().trim().max(200).optional(),
+    city: z.string().trim().min(1).max(100),
+    region: z.string().trim().max(100),
+    postalCode: z.string().trim().max(20),
+    country: z.string().trim().min(1).max(60),
+  }).optional(),
+  shippingMethod: z.string().trim().max(60).optional(),
+  shippingCost: z.number().min(0).max(100).optional(),
 });
 
 // Schema for looking up order history
@@ -626,7 +641,8 @@ export async function registerRoutes(app: Express): Promise<Server> {
       
       const subtotal = body.items.reduce((sum, item) => sum + (item.price * item.quantity), 0);
       const tax = subtotal * 0.08;
-      const total = subtotal + tax;
+      const shipping = body.shippingCost ?? 0;
+      const total = subtotal + tax + shipping;
 
       // Check subscription limits if merchant is specified
       if (body.merchantId) {
@@ -650,6 +666,13 @@ export async function registerRoutes(app: Express): Promise<Server> {
           tax: tax.toFixed(2),
           total: total.toFixed(2),
           accessPin: "0000",
+          orderNumber: String(Math.floor(100000 + Math.random() * 900000)),
+          buyerName: body.buyerName || null,
+          payerName: body.payerName || null,
+          payerNote: body.payerNote || null,
+          shippingAddress: body.shippingAddress || null,
+          shippingMethod: body.shippingMethod || null,
+          shipping: body.shippingCost !== undefined ? shipping.toFixed(2) : null,
         },
         body.items.map(item => ({
           name: item.name,
@@ -736,6 +759,24 @@ export async function registerRoutes(app: Express): Promise<Server> {
     } catch (error) {
       console.error("Error declining payment request:", error);
       res.status(500).json({ error: "Failed to decline payment request" });
+    }
+  });
+
+  // Shopper cancels their own pending request (the link itself is the credential)
+  app.post("/api/payment-requests/:id/cancel-by-buyer", async (req, res) => {
+    try {
+      const paymentRequest = await storage.getPaymentRequest(req.params.id);
+      if (!paymentRequest) {
+        return res.status(404).json({ error: "Payment request not found" });
+      }
+      if (paymentRequest.status !== "pending") {
+        return res.status(400).json({ error: "Only pending requests can be cancelled" });
+      }
+      const updated = await storage.cancelPayment(req.params.id, "The shopper cancelled this request.");
+      res.json(updated);
+    } catch (error) {
+      console.error("Error cancelling payment request:", error);
+      res.status(500).json({ error: "Failed to cancel payment request" });
     }
   });
 
