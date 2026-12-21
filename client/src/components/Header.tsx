@@ -47,7 +47,7 @@ export default function Header() {
     >
       <div className="mx-auto flex h-20 max-w-6xl items-center justify-between gap-4 px-5 sm:px-8">
         <Link href="/" className="flex items-center" data-testid="link-home" aria-label="Payforme home">
-          <Logo className="text-foreground" markClassName="h-9 w-9" wordmarkClassName="text-2xl" />
+          <Logo className="text-foreground" markClassName="h-9 w-9" wordmarkClassName="text-2xl lg:text-[1.75rem]" />
         </Link>
 
         <nav className="hidden items-center gap-8 md:flex">
