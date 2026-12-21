@@ -14,7 +14,7 @@ import {
   decryptStripeKey,
   generateApiKey
 } from "./auth";
-import { emailService } from "./email";
+import { emailService, getEmailConfigWarnings } from "./email";
 import { SESSION_SECRET, ADMIN_SETUP_TOKEN } from "./config";
 import { timingSafeEqual } from "crypto";
 
@@ -499,6 +499,45 @@ export async function registerRoutes(app: Express): Promise<Server> {
     } catch (error) {
       console.error("Error fetching admin:", error);
       res.status(500).json({ error: "Failed to fetch admin data" });
+    }
+  });
+
+  // Send a test email to the signed-in admin's own address and report
+  // Resend's real answer, so email problems are easy to spot.
+  app.post("/api/admin/test-email", adminAuth, async (req, res) => {
+    try {
+      const admin = await storage.getAdmin(req.adminId!);
+      if (!admin) {
+        return res.status(404).json({ ok: false, error: "Admin not found" });
+      }
+      if (!admin.email) {
+        return res.status(400).json({
+          ok: false,
+          error: "Your admin account has no email address, so there is nowhere to send the test.",
+        });
+      }
+
+      const warnings = getEmailConfigWarnings();
+      const result = await emailService.sendTestEmail(admin.email, admin.username);
+
+      await storage.createActivityLog({
+        userType: 'admin',
+        userId: admin.id,
+        username: admin.username,
+        action: result.ok ? 'test_email_sent' : 'test_email_failed',
+        targetType: 'email',
+        targetId: null,
+        details: result.ok ? null : JSON.stringify({ error: result.error }),
+        ipAddress: req.ip || null,
+      });
+
+      if (result.ok) {
+        return res.json({ ok: true, to: admin.email, id: result.id, warnings });
+      }
+      return res.status(502).json({ ok: false, to: admin.email, error: result.error, warnings });
+    } catch (error) {
+      console.error("Error sending test email:", error);
+      res.status(500).json({ ok: false, error: "Failed to send test email" });
     }
   });
 
