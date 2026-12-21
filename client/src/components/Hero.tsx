@@ -70,8 +70,9 @@ export default function Hero() {
 
         {/* One text layer for all slides. Every title sits in the same grid cell, so the block is as tall as the
             longest title and the buttons below it never move when the slide changes. */}
-        <div className="relative z-10 mx-auto flex h-full max-w-7xl flex-col justify-center px-5 pb-20 sm:px-8 lg:px-12">
-          <div className="max-w-5xl">
+        <div className="relative z-10 mx-auto flex h-full max-w-7xl flex-col px-5 pb-24 pt-10 sm:justify-center sm:px-8 sm:pb-20 sm:pt-0 lg:px-12">
+          {/* On phones the text sits at the top and the buttons sit just above the slider controls. */}
+          <div className="flex max-w-5xl flex-1 flex-col sm:block sm:flex-none">
             <div className="grid">
               {slides.map((slide, index) => (
                 <div
@@ -94,7 +95,7 @@ export default function Hero() {
               ))}
             </div>
 
-            <div className="flex flex-col gap-3 pt-6 sm:flex-row sm:gap-4 sm:pt-9">
+            <div className="mt-auto flex flex-col gap-3 pt-6 sm:mt-0 sm:flex-row sm:gap-4 sm:pt-9">
               <Link href="/demo-store">
                 <Button
                   size="lg"
