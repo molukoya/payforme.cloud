@@ -83,12 +83,12 @@ export default function Hero() {
                   aria-hidden={index !== currentSlide}
                 >
                   <h1
-                    className="pb-[0.1em] text-[3.1rem] font-black leading-[1.03] tracking-tight text-white drop-shadow-2xl sm:text-[5.5rem] lg:text-[7.25rem]"
+                    className="pb-[0.1em] text-[3.6rem] font-black leading-[1.03] tracking-tight text-white drop-shadow-2xl sm:text-[5.5rem] lg:text-[7.25rem]"
                     data-testid={index === currentSlide ? "hero-title" : undefined}
                   >
                     {slide.title}
                   </h1>
-                  <p className="text-2xl font-bold text-white/95 drop-shadow-lg sm:text-4xl lg:text-[2.75rem] lg:leading-tight">
+                  <p className="text-[1.85rem] leading-tight font-bold text-white/95 drop-shadow-lg sm:text-4xl lg:text-[2.75rem] lg:leading-tight">
                     {slide.subtitle}
                   </p>
                 </div>
