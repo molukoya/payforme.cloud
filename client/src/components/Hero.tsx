@@ -46,7 +46,8 @@ export default function Hero() {
   return (
     // The brand gradient sits behind the photos, so the white text is readable even before a photo loads.
     <section className="relative w-full overflow-hidden bg-gradient-to-br from-primary-dark via-primary to-brand-pink pt-20">
-      <div className="relative h-[560px] sm:h-[78vh] sm:min-h-[600px]">
+      <div className="relative h-[600px] sm:h-[80vh] sm:min-h-[640px]">
+        {/* Photos crossfade. They are toned down so the white text stays the focus. */}
         {slides.map((slide, index) => (
           <div
             key={index}
@@ -55,54 +56,67 @@ export default function Hero() {
             }`}
             aria-hidden={index !== currentSlide}
           >
-            <div className="absolute inset-0">
-              <img
-                src={slide.image}
-                alt=""
-                className="h-full w-full object-cover brightness-90"
-                loading={index === 0 ? "eager" : "lazy"}
-                fetchPriority={index === 0 ? "high" : "auto"}
-                decoding="async"
-              />
-              <div className="absolute inset-0 bg-gradient-to-b from-foreground/40 via-foreground/20 to-foreground/60" />
-              <div className="absolute inset-0 bg-gradient-to-r from-primary-dark/50 via-transparent to-brand-pink/40" />
-            </div>
-
-            <div className="relative z-10 mx-auto flex h-full max-w-7xl flex-col justify-center px-5 pb-16 sm:px-8 lg:px-12">
-              <div className="max-w-4xl space-y-4 sm:space-y-6">
-                <h1
-                  className="pb-[0.12em] text-[2.6rem] font-black leading-[1.05] tracking-tight text-white drop-shadow-2xl sm:text-7xl lg:text-8xl"
-                  data-testid={index === currentSlide ? "hero-title" : undefined}
-                >
-                  {slide.title}
-                </h1>
-                <p className="text-xl font-bold text-white/95 drop-shadow-lg sm:text-3xl lg:text-4xl">{slide.subtitle}</p>
-
-                <div className="flex flex-col gap-3 pt-2 sm:flex-row sm:gap-4 sm:pt-4">
-                  <Link href="/demo-store">
-                    <Button
-                      size="lg"
-                      className="h-12 w-full rounded-full bg-gradient-to-r from-primary to-brand-pink px-8 text-base font-bold shadow-2xl transition-transform hover:scale-105 sm:h-14 sm:w-auto sm:px-10 sm:text-lg"
-                      data-testid="button-try-demo-hero"
-                    >
-                      Try the live demo <ArrowRight className="ml-2 h-5 w-5" />
-                    </Button>
-                  </Link>
-                  <a href="#merchants">
-                    <Button
-                      size="lg"
-                      variant="outline"
-                      className="h-12 w-full rounded-full border-2 border-white/80 bg-white/10 px-8 text-base font-bold text-white backdrop-blur-sm hover:bg-white/20 sm:h-14 sm:w-auto sm:px-10 sm:text-lg"
-                      data-testid="button-add-to-store"
-                    >
-                      Add it to your store
-                    </Button>
-                  </a>
-                </div>
-              </div>
-            </div>
+            <img
+              src={slide.image}
+              alt=""
+              className="h-full w-full object-cover brightness-[0.8] saturate-[0.45]"
+              loading={index === 0 ? "eager" : "lazy"}
+              fetchPriority={index === 0 ? "high" : "auto"}
+              decoding="async"
+            />
+            <div className="absolute inset-0 bg-gradient-to-b from-foreground/45 via-foreground/25 to-foreground/70" />
           </div>
         ))}
+
+        {/* One text layer for all slides. Every title sits in the same grid cell, so the block is as tall as the
+            longest title and the buttons below it never move when the slide changes. */}
+        <div className="relative z-10 mx-auto flex h-full max-w-7xl flex-col justify-center px-5 pb-20 sm:px-8 lg:px-12">
+          <div className="max-w-5xl">
+            <div className="grid">
+              {slides.map((slide, index) => (
+                <div
+                  key={index}
+                  className={`col-start-1 row-start-1 self-end space-y-3 transition-opacity duration-700 sm:space-y-5 ${
+                    index === currentSlide ? "opacity-100" : "pointer-events-none opacity-0"
+                  }`}
+                  aria-hidden={index !== currentSlide}
+                >
+                  <h1
+                    className="pb-[0.1em] text-[3.1rem] font-black leading-[1.03] tracking-tight text-white drop-shadow-2xl sm:text-[5.5rem] lg:text-[7.25rem]"
+                    data-testid={index === currentSlide ? "hero-title" : undefined}
+                  >
+                    {slide.title}
+                  </h1>
+                  <p className="text-2xl font-bold text-white/95 drop-shadow-lg sm:text-4xl lg:text-[2.75rem] lg:leading-tight">
+                    {slide.subtitle}
+                  </p>
+                </div>
+              ))}
+            </div>
+
+            <div className="flex flex-col gap-3 pt-6 sm:flex-row sm:gap-4 sm:pt-9">
+              <Link href="/demo-store">
+                <Button
+                  size="lg"
+                  className="h-12 w-full rounded-full bg-gradient-to-r from-primary to-brand-pink px-8 text-base font-bold shadow-2xl transition-transform hover:scale-105 sm:h-14 sm:w-auto sm:px-10 sm:text-lg"
+                  data-testid="button-try-demo-hero"
+                >
+                  Try the live demo <ArrowRight className="ml-2 h-5 w-5" />
+                </Button>
+              </Link>
+              <a href="#merchants">
+                <Button
+                  size="lg"
+                  variant="outline"
+                  className="h-12 w-full rounded-full border-2 border-white/80 bg-white/10 px-8 text-base font-bold text-white backdrop-blur-sm hover:bg-white/20 sm:h-14 sm:w-auto sm:px-10 sm:text-lg"
+                  data-testid="button-add-to-store"
+                >
+                  Add it to your store
+                </Button>
+              </a>
+            </div>
+          </div>
+        </div>
 
         <div className="absolute bottom-6 left-0 right-0 z-20 mx-auto flex max-w-7xl items-center justify-between gap-4 px-5 sm:bottom-10 sm:px-8 lg:px-12">
           <div className="flex items-center gap-3">
