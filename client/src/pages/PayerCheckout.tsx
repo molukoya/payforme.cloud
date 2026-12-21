@@ -44,7 +44,7 @@ function StatusCard({ icon, tone, title, body }: { icon: React.ReactNode; tone: 
   );
 }
 
-const stripePromise = loadStripe(import.meta.env.VITE_STRIPE_PUBLIC_KEY);
+const stripePromise = import.meta.env.VITE_STRIPE_PUBLIC_KEY ? loadStripe(import.meta.env.VITE_STRIPE_PUBLIC_KEY) : null;
 
 function PayerCheckoutContent() {
   const { id } = useParams<{ id: string }>();
@@ -142,7 +142,7 @@ function PayerCheckoutContent() {
           title: "Payment Successful!",
           description: "The buyer has been notified. Thank you for your payment.",
         });
-        navigate("/payment-success");
+        navigate(`/pay/${id}/thanks`);
       } else {
         toast({
           title: "Payment Failed",
@@ -215,44 +215,70 @@ function PayerCheckoutContent() {
   const total = parseFloat(paymentRequest.total).toFixed(2);
   const itemCount = paymentRequest.items.reduce((n, item) => n + item.quantity, 0);
   const storeName = paymentRequest.merchantId ? "the store" : DEMO_STORE_NAME;
+  const shopper = paymentRequest.buyerName || paymentRequest.buyerEmail;
+  const shopperFirst = paymentRequest.buyerName ? paymentRequest.buyerName.split(" ")[0] : "The shopper";
+  const shipping = paymentRequest.shipping != null ? parseFloat(paymentRequest.shipping) : null;
+  const addr = paymentRequest.shippingAddress;
 
   return (
     <PayerShell>
       <div className="overflow-hidden rounded-2xl border bg-card shadow-[0_20px_40px_-20px_hsl(var(--foreground)/0.15)]">
-        <div className="flex items-center gap-4 border-b bg-primary-tint px-6 py-5">
-          <div className="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-primary text-lg font-bold uppercase text-white">
-            {paymentRequest.buyerEmail.charAt(0)}
+        <div className="gradient-primary flex items-center gap-4 px-6 py-5 text-white">
+          <div className="grid h-12 w-12 shrink-0 place-items-center rounded-full bg-white/20 text-xl font-bold uppercase">
+            {shopper.charAt(0)}
           </div>
-          <p className="text-[15px] leading-snug">
-            <b className="break-all">{paymentRequest.buyerEmail}</b> asked you to pay for {itemCount} {itemCount === 1 ? "item" : "items"} from{" "}
-            <b>{storeName}</b>.
-          </p>
+          <div className="min-w-0">
+            <p className="text-sm opacity-90">
+              <span className="break-all">{shopper}</span> asked you to pay for
+            </p>
+            <p className="font-serif text-[22px] font-bold leading-tight sm:text-[26px]" data-testid="text-payer-headline">
+              {itemCount} {itemCount === 1 ? "item" : "items"} from {storeName} · ${total}
+            </p>
+          </div>
         </div>
-
+        {paymentRequest.payerNote && (
+          <div className="mx-6 mt-5 rounded-xl bg-primary-tint px-4 py-3 text-[15px]" data-testid="text-payer-note">
+            <span className="block text-xs font-bold text-primary-dark">{shopperFirst}’s note</span>
+            {paymentRequest.payerNote}
+          </div>
+        )}
         <div className="grid md:grid-cols-[1fr_1.1fr]">
           <div className="border-b p-6 md:border-b-0 md:border-r">
             <h2 className="mb-4 text-lg">Order</h2>
             <ul className="divide-y">
-              {paymentRequest.items.map((item, index) => (
-                <li key={item.id} className="flex items-center gap-3 py-3" data-testid={`item-${index}`}>
-                  {item.image ? (
-                    <img src={item.image} alt="" className="h-12 w-12 shrink-0 rounded-[10px] border object-cover" />
-                  ) : (
-                    <div className="h-12 w-12 shrink-0 rounded-[10px] border bg-muted" />
-                  )}
-                  <div className="min-w-0 flex-1">
-                    <p className="truncate text-sm font-semibold">{item.name}</p>
-                    <p className="text-sm text-muted-foreground">Qty {item.quantity}</p>
-                  </div>
-                  <span className="text-sm font-semibold">${(parseFloat(item.price) * item.quantity).toFixed(2)}</span>
-                </li>
-              ))}
+              {paymentRequest.items.map((item, index) => {
+                const m = item.name.match(/^(.*) \(([^()]*)\)$/);
+                const name = m ? m[1] : item.name;
+                const variant = m ? m[2].replace(", ", " · ") : "";
+                return (
+                  <li key={item.id} className="flex items-center gap-3 py-3" data-testid={`item-${index}`}>
+                    {item.image ? (
+                      <img src={item.image} alt="" className="h-12 w-12 shrink-0 rounded-[10px] border object-cover" />
+                    ) : (
+                      <div className="h-12 w-12 shrink-0 rounded-[10px] border bg-muted" />
+                    )}
+                    <div className="min-w-0 flex-1">
+                      <p className="truncate text-sm font-semibold">{name}</p>
+                      <p className="text-[13px] text-muted-foreground">
+                        {variant ? `${variant} · ` : ""}Qty {item.quantity}
+                      </p>
+                    </div>
+                    <span className="text-sm font-semibold">${(parseFloat(item.price) * item.quantity).toFixed(2)}</span>
+                  </li>
+                );
+              })}
             </ul>
             <div className="mt-3 space-y-2 border-t pt-4 text-sm">
               <div className="flex justify-between">
                 <span className="text-muted-foreground">Subtotal</span>
                 <span>${parseFloat(paymentRequest.subtotal).toFixed(2)}</span>
               </div>
+              {shipping !== null && (
+                <div className="flex justify-between">
+                  <span className="text-muted-foreground">Shipping</span>
+                  <span>{shipping === 0 ? "Free" : `$${shipping.toFixed(2)}`}</span>
+                </div>
+              )}
               <div className="flex justify-between">
                 <span className="text-muted-foreground">Tax</span>
                 <span>${parseFloat(paymentRequest.tax).toFixed(2)}</span>
@@ -262,10 +288,19 @@ function PayerCheckoutContent() {
                 <span data-testid="text-order-total">${total}</span>
               </div>
             </div>
+            {addr && (
+              <p className="mt-4 rounded-[10px] bg-surface px-3 py-2.5 text-[13px] text-muted-foreground">
+                Ships to <b className="text-foreground">{addr.name}, {addr.city}, {addr.region}</b>
+              </p>
+            )}
+            <p className="mt-2 rounded-[10px] bg-surface px-3 py-2.5 text-[13px] text-muted-foreground">
+              Sold by <b className="text-foreground">{storeName}</b>
+              {!paymentRequest.merchantId && " · 30-day returns"}
+            </p>
           </div>
 
           <form onSubmit={handleSubmit} className="space-y-5 p-6">
-            <h2 className="text-lg">Pay by card</h2>
+            <h2 className="text-lg">Pay ${total}</h2>
             <div>
               <Label htmlFor="payer-email">Your email, for the receipt</Label>
               <Input

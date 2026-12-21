@@ -1,5 +1,5 @@
 import { useEffect } from "react";
-import { Switch, Route, useLocation } from "wouter";
+import { Switch, Route, Redirect, useLocation } from "wouter";
 import { queryClient } from "./lib/queryClient";
 import { QueryClientProvider } from "@tanstack/react-query";
 import { Toaster } from "@/components/ui/toaster";
@@ -15,12 +15,15 @@ function ScrollToTop() {
   return null;
 }
 import Home from "@/pages/Home";
-import DemoStore from "@/pages/DemoStore";
-import Cart from "@/pages/Cart";
-import PaymentRequest from "@/pages/PaymentRequest";
-import PaymentSent from "@/pages/PaymentSent";
+import StoreHome from "@/pages/store/StoreHome";
+import StoreCategory from "@/pages/store/StoreCategory";
+import StoreProduct from "@/pages/store/StoreProduct";
+import StoreBag from "@/pages/store/StoreBag";
+import StoreCheckout from "@/pages/store/StoreCheckout";
+import StoreOrder from "@/pages/store/StoreOrder";
+import StoreOrders from "@/pages/store/StoreOrders";
 import PayerCheckout from "@/pages/PayerCheckout";
-import PaymentSuccess from "@/pages/PaymentSuccess";
+import PayerThanks from "@/pages/PayerThanks";
 import OrderHistoryPage from "@/pages/OrderHistoryPage";
 import DocsPage from "@/pages/DocsPage";
 import FullDocumentation from "@/pages/FullDocumentation";
@@ -48,12 +51,20 @@ function Router() {
   return (
     <Switch>
       <Route path="/" component={Home} />
-      <Route path="/demo-store" component={DemoStore} />
-      <Route path="/cart" component={Cart} />
-      <Route path="/payment-request" component={PaymentRequest} />
-      <Route path="/payment-sent" component={PaymentSent} />
+      <Route path="/demo-store" component={StoreHome} />
+      <Route path="/demo-store/c/:slug" component={StoreCategory} />
+      <Route path="/demo-store/p/:slug" component={StoreProduct} />
+      <Route path="/demo-store/bag" component={StoreBag} />
+      <Route path="/demo-store/checkout" component={StoreCheckout} />
+      <Route path="/demo-store/order/:id" component={StoreOrder} />
+      <Route path="/demo-store/orders" component={StoreOrders} />
+      {/* Old demo links */}
+      <Route path="/cart"><Redirect to="/demo-store/bag" replace /></Route>
+      <Route path="/payment-request"><Redirect to="/demo-store/checkout" replace /></Route>
+      <Route path="/payment-sent"><Redirect to="/demo-store/orders" replace /></Route>
+      <Route path="/payment-success"><Redirect to="/demo-store" replace /></Route>
+      <Route path="/pay/:id/thanks" component={PayerThanks} />
       <Route path="/pay/:id" component={PayerCheckout} />
-      <Route path="/payment-success" component={PaymentSuccess} />
       <Route path="/order-history" component={OrderHistoryPage} />
       <Route path="/docs" component={DocsPage} />
       <Route path="/documentation" component={FullDocumentation} />
