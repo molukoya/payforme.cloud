@@ -41,19 +41,19 @@ export default function AdminLogin() {
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-slate-900 to-slate-800 flex items-center justify-center p-4">
-      <Card className="w-full max-w-md border-2 border-slate-700 bg-slate-800/50 p-8">
+    <div className="min-h-screen bg-surface flex items-center justify-center p-4">
+      <Card className="w-full max-w-md border-2 border-border bg-foreground p-8">
         <div className="mb-8 text-center">
           <LogoMark className="mx-auto mb-4 h-16 w-16" title="Payforme" />
           <h1 className="text-2xl font-bold text-white">Admin Access</h1>
-          <p className="mt-2 text-slate-400">
+          <p className="mt-2 text-subtle">
             Payforme Platform Administration
           </p>
         </div>
 
         <form onSubmit={handleSubmit} className="space-y-4">
           <div className="space-y-2">
-            <Label htmlFor="username" className="text-slate-200">Username</Label>
+            <Label htmlFor="username" className="text-subtle">Username</Label>
             <Input
               id="username"
               type="text"
@@ -61,13 +61,13 @@ export default function AdminLogin() {
               value={username}
               onChange={(e) => setUsername(e.target.value)}
               required
-              className="bg-slate-700/50 border-slate-600 text-white placeholder:text-slate-400"
+              className="bg-foreground border-border text-white placeholder:text-subtle"
               data-testid="input-admin-username"
             />
           </div>
 
           <div className="space-y-2">
-            <Label htmlFor="password" className="text-slate-200">Password</Label>
+            <Label htmlFor="password" className="text-subtle">Password</Label>
             <Input
               id="password"
               type="password"
@@ -75,7 +75,7 @@ export default function AdminLogin() {
               value={password}
               onChange={(e) => setPassword(e.target.value)}
               required
-              className="bg-slate-700/50 border-slate-600 text-white placeholder:text-slate-400"
+              className="bg-foreground border-border text-white placeholder:text-subtle"
               data-testid="input-admin-password"
             />
           </div>
@@ -83,7 +83,7 @@ export default function AdminLogin() {
           <Button
             type="submit"
             size="lg"
-            className="w-full bg-gradient-to-r from-red-600 to-orange-600 hover:from-red-700 hover:to-orange-700"
+            className="w-full"
             disabled={loginMutation.isPending}
             data-testid="button-admin-login"
           >
@@ -100,7 +100,7 @@ export default function AdminLogin() {
           </Button>
         </form>
 
-        <p className="mt-6 text-center text-xs text-slate-500">
+        <p className="mt-6 text-center text-xs text-muted-foreground">
           Authorized personnel only. All access is logged.
         </p>
       </Card>

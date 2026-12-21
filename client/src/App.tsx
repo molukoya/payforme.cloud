@@ -28,6 +28,8 @@ import LearnMore from "@/pages/LearnMore";
 import About from "@/pages/About";
 import Founder from "@/pages/Founder";
 import Contact from "@/pages/Contact";
+import Privacy from "@/pages/Privacy";
+import Terms from "@/pages/Terms";
 import ApiDocs from "@/pages/ApiDocs";
 import MerchantLogin from "@/pages/MerchantLogin";
 import MerchantSignup from "@/pages/MerchantSignup";
@@ -59,6 +61,8 @@ function Router() {
       <Route path="/about" component={About} />
       <Route path="/founder" component={Founder} />
       <Route path="/contact" component={Contact} />
+      <Route path="/privacy" component={Privacy} />
+      <Route path="/terms" component={Terms} />
       <Route path="/api-docs" component={ApiDocs} />
       <Route path="/merchant/login" component={MerchantLogin} />
       <Route path="/merchant/signup" component={MerchantSignup} />

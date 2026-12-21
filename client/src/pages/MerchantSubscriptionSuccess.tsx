@@ -53,7 +53,7 @@ export default function MerchantSubscriptionSuccess() {
 
   if (merchantLoading) {
     return (
-      <div className="min-h-screen bg-gradient-to-br from-slate-50 to-blue-50 flex items-center justify-center">
+      <div className="min-h-screen bg-surface flex items-center justify-center">
         <Spinner size="lg" />
       </div>
     );
@@ -61,11 +61,11 @@ export default function MerchantSubscriptionSuccess() {
 
   if (!sessionId) {
     return (
-      <div className="min-h-screen bg-gradient-to-br from-slate-50 to-blue-50 flex items-center justify-center p-4">
+      <div className="min-h-screen bg-surface flex items-center justify-center p-4">
         <Card className="w-full max-w-md">
           <CardHeader className="text-center">
-            <div className="w-16 h-16 mx-auto bg-amber-100 rounded-full flex items-center justify-center mb-4">
-              <AlertCircle className="h-8 w-8 text-amber-600" />
+            <div className="w-16 h-16 mx-auto bg-warning-tint rounded-full flex items-center justify-center mb-4">
+              <AlertCircle className="h-8 w-8 text-warning" />
             </div>
             <CardTitle>Invalid Session</CardTitle>
             <CardDescription>
@@ -86,7 +86,7 @@ export default function MerchantSubscriptionSuccess() {
 
   if (confirmMutation.isPending) {
     return (
-      <div className="min-h-screen bg-gradient-to-br from-slate-50 to-blue-50 flex items-center justify-center p-4">
+      <div className="min-h-screen bg-surface flex items-center justify-center p-4">
         <Card className="w-full max-w-md">
           <CardContent className="py-12 text-center">
             <Spinner size="lg" className="mx-auto mb-4" />
@@ -100,11 +100,11 @@ export default function MerchantSubscriptionSuccess() {
 
   if (error) {
     return (
-      <div className="min-h-screen bg-gradient-to-br from-slate-50 to-blue-50 flex items-center justify-center p-4">
+      <div className="min-h-screen bg-surface flex items-center justify-center p-4">
         <Card className="w-full max-w-md">
           <CardHeader className="text-center">
-            <div className="w-16 h-16 mx-auto bg-red-100 rounded-full flex items-center justify-center mb-4">
-              <AlertCircle className="h-8 w-8 text-red-600" />
+            <div className="w-16 h-16 mx-auto bg-destructive-tint rounded-full flex items-center justify-center mb-4">
+              <AlertCircle className="h-8 w-8 text-destructive" />
             </div>
             <CardTitle>Something Went Wrong</CardTitle>
             <CardDescription>
@@ -129,11 +129,11 @@ export default function MerchantSubscriptionSuccess() {
   }
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-slate-50 to-blue-50 flex items-center justify-center p-4">
+    <div className="min-h-screen bg-surface flex items-center justify-center p-4">
       <Card className="w-full max-w-md">
         <CardHeader className="text-center">
-          <div className="w-16 h-16 mx-auto bg-green-100 rounded-full flex items-center justify-center mb-4">
-            <CheckCircle className="h-8 w-8 text-green-600" />
+          <div className="w-16 h-16 mx-auto bg-success-tint rounded-full flex items-center justify-center mb-4">
+            <CheckCircle className="h-8 w-8 text-success" />
           </div>
           <CardTitle className="text-2xl">Subscription Activated!</CardTitle>
           <CardDescription className="text-base">

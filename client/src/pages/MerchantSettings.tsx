@@ -120,7 +120,7 @@ export default function MerchantSettings() {
           </CardHeader>
           <CardContent>
             {profile.hasStripeSecretKey && (
-              <div className="mb-6 flex items-center gap-2 rounded-lg bg-green-50 p-4 text-green-800 dark:bg-green-900/20 dark:text-green-400">
+              <div className="mb-6 flex items-center gap-2 rounded-lg bg-success-tint p-4 text-success  ">
                 <CheckCircle className="h-5 w-5" />
                 <span>Stripe is connected and ready to process payments</span>
               </div>

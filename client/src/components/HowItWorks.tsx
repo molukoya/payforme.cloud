@@ -1,56 +1,26 @@
-import { Card } from "@/components/ui/card";
-import { ShoppingCart, Send, CheckCircle } from "lucide-react";
+const steps = [
+  { title: "Shop", body: "The shopper fills their cart on the store, the same as always." },
+  { title: "Send", body: "At checkout they choose Payforme and enter the payer’s email or phone." },
+  { title: "Paid", body: "The payer opens the link, checks the order and pays by card. The store ships." },
+];
 
 export default function HowItWorks() {
-  const steps = [
-    {
-      number: "01",
-      title: "Shop & Checkout",
-      description: "Customer completes purchase, selects who pays instead of entering own payment.",
-      icon: ShoppingCart,
-    },
-    {
-      number: "02",
-      title: "Send Payment Request",
-      description: "Secure payment link delivered via email or SMS with full order details.",
-      icon: Send,
-    },
-    {
-      number: "03",
-      title: "Payment Complete",
-      description: "Both parties receive confirmation. Track with 4-digit PIN. No signup needed.",
-      icon: CheckCircle,
-    },
-  ];
-
   return (
-    <section className="w-full bg-muted/30 py-24 md:py-32">
-      <div className="container mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="mb-20 text-center">
-          <h2 className="mb-6 text-5xl font-bold tracking-tight sm:text-6xl md:text-7xl">
-            How it works
-          </h2>
-          <p className="mx-auto max-w-2xl text-xl text-muted-foreground">
-            From cart to payment in three simple steps
-          </p>
-        </div>
-
-        <div className="grid gap-8 md:grid-cols-3">
-          {steps.map((step) => (
-            <Card
-              key={step.number}
-              className="group relative overflow-hidden border-2 p-10 transition-all hover:border-primary hover-elevate"
-              data-testid={`card-step-${step.number}`}
-            >
-              <div className="mb-6 flex h-20 w-20 items-center justify-center rounded-2xl gradient-primary">
-                <step.icon className="h-10 w-10 text-white" />
+    <section id="how-it-works" className="scroll-mt-20 border-b bg-surface py-20 md:py-24">
+      <div className="mx-auto max-w-6xl px-5 sm:px-8">
+        <h2 className="text-center text-3xl sm:text-4xl">How it works</h2>
+        <p className="mt-3 text-center text-lg text-muted-foreground">Three steps. No account for the payer.</p>
+        <ol className="mt-12 grid gap-6 md:grid-cols-3">
+          {steps.map((step, i) => (
+            <li key={step.title} className="rounded-2xl border bg-card p-7" data-testid={`step-${i + 1}`}>
+              <div className="mb-5 grid h-9 w-9 place-items-center rounded-[10px] bg-primary-tint font-bold text-primary-dark">
+                {i + 1}
               </div>
-              <div className="mb-4 text-sm font-bold uppercase tracking-wider text-primary">{step.number}</div>
-              <h3 className="mb-4 text-2xl font-bold">{step.title}</h3>
-              <p className="text-lg text-muted-foreground">{step.description}</p>
-            </Card>
+              <h3 className="mb-2 text-xl font-bold">{step.title}</h3>
+              <p className="leading-relaxed text-muted-foreground">{step.body}</p>
+            </li>
           ))}
-        </div>
+        </ol>
       </div>
     </section>
   );

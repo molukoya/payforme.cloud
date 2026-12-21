@@ -53,7 +53,7 @@ export default function Contact() {
     <div className="min-h-screen bg-background">
       <Header />
       <main className="pt-20">
-        <section className="relative w-full gradient-primary py-20 md:py-28">
+        <section className="relative w-full bg-primary py-20 md:py-28">
           <div className="container mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             <div className="text-center text-white">
               <h1 className="mb-4 text-5xl font-bold tracking-tight sm:text-6xl md:text-7xl">
@@ -78,7 +78,7 @@ export default function Contact() {
                 </div>
 
                 <Card className="border-2 p-8 hover-elevate">
-                  <div className="mb-4 flex h-14 w-14 items-center justify-center rounded-2xl gradient-primary">
+                  <div className="mb-4 flex h-14 w-14 items-center justify-center rounded-2xl bg-primary">
                     <Mail className="h-7 w-7 text-white" />
                   </div>
                   <h3 className="mb-2 text-xl font-bold">Email Support</h3>
@@ -87,7 +87,7 @@ export default function Contact() {
                 </Card>
 
                 <Card className="border-2 p-8 hover-elevate">
-                  <div className="mb-4 flex h-14 w-14 items-center justify-center rounded-2xl gradient-primary">
+                  <div className="mb-4 flex h-14 w-14 items-center justify-center rounded-2xl bg-primary">
                     <Building className="h-7 w-7 text-white" />
                   </div>
                   <h3 className="mb-2 text-xl font-bold">Enterprise Sales</h3>
@@ -96,7 +96,7 @@ export default function Contact() {
                 </Card>
 
                 <Card className="border-2 p-8 hover-elevate">
-                  <div className="mb-4 flex h-14 w-14 items-center justify-center rounded-2xl gradient-primary">
+                  <div className="mb-4 flex h-14 w-14 items-center justify-center rounded-2xl bg-primary">
                     <MessageSquare className="h-7 w-7 text-white" />
                   </div>
                   <h3 className="mb-2 text-xl font-bold">Developer Support</h3>
@@ -108,8 +108,8 @@ export default function Contact() {
               <Card className="border-2 p-10">
                 {submitted ? (
                   <div className="flex flex-col items-center justify-center py-12 text-center">
-                    <div className="mb-6 flex h-20 w-20 items-center justify-center rounded-full bg-green-100 dark:bg-green-900/30">
-                      <CheckCircle className="h-10 w-10 text-green-600" />
+                    <div className="mb-6 flex h-20 w-20 items-center justify-center rounded-full bg-success-tint ">
+                      <CheckCircle className="h-10 w-10 text-success" />
                     </div>
                     <h2 className="mb-4 text-3xl font-bold">Message Sent!</h2>
                     <p className="text-lg text-muted-foreground mb-6">

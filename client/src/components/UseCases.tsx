@@ -1,60 +1,47 @@
-import { Card } from "@/components/ui/card";
+import { Users, Gift, Briefcase, HeartHandshake } from "lucide-react";
+import bagsPhoto from "@assets/stock_images/shopper_with_bags.jpg";
+
+const cases = [
+  { icon: Users, quote: "“Mum, can you get this?”", body: "Teens shop. Parents see the order and pay." },
+  { icon: Gift, quote: "“Here’s what I’d love.”", body: "No more guessing gifts. Givers pay for the exact item." },
+  { icon: Briefcase, quote: "“Expense this, please.”", body: "Staff pick it. The company card pays. No reimbursement." },
+  { icon: HeartHandshake, quote: "“Can you cover this one?”", body: "Friends and partners pay for each other in one tap." },
+];
 
 export default function UseCases() {
-  const useCases = [
-    {
-      title: "Parent Purchases",
-      example: "\"Mom, can you buy this for me?\"",
-      description: "Teens shop. Parents pay. Everyone's happy. Full visibility into every purchase.",
-      color: "bg-primary/10 border-primary/20",
-    },
-    {
-      title: "Gift Giving",
-      example: "\"Here's what I really want\"",
-      description: "No more gift cards. Recipients choose exactly what they want. Givers complete payment.",
-      color: "bg-secondary/10 border-secondary/20",
-    },
-    {
-      title: "Business Expenses",
-      example: "\"Expense this to the company\"",
-      description: "Employees purchase. Finance approves and pays. Automatic record-keeping.",
-      color: "bg-accent/10 border-accent/20",
-    },
-    {
-      title: "Group Purchases",
-      example: "\"Can you cover this for me?\"",
-      description: "Friends split costs. Someone else handles payment. Simple reimbursement flow.",
-      color: "bg-success/10 border-success/20",
-    },
-  ];
-
   return (
-    <section className="w-full bg-background py-16 md:py-20">
-      <div className="container mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="mb-20 text-center">
-          <h2 className="mb-6 text-5xl font-bold tracking-tight sm:text-6xl md:text-7xl" style={{ background: 'linear-gradient(135deg, hsl(262 83% 58%), hsl(340 82% 52%), hsl(186 94% 45%))', WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent', backgroundClip: 'text' }}>
-            Real-world scenarios
-          </h2>
-          <p className="mx-auto max-w-2xl text-xl font-semibold text-foreground">
-            Solving everyday payment challenges
-          </p>
+    <section className="py-20 md:py-24">
+      <div className="mx-auto max-w-6xl px-5 sm:px-8">
+        <h2 className="text-center text-3xl sm:text-4xl">Made for real life</h2>
+        <p className="mt-3 text-center text-lg text-muted-foreground">Sales a normal checkout loses.</p>
+        <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+          {cases.map(({ icon: Icon, quote, body }) => (
+            <div key={quote} className="rounded-2xl border p-6">
+              <div className="mb-4 grid h-10 w-10 place-items-center rounded-[10px] bg-primary-tint">
+                <Icon className="h-5 w-5 text-primary-dark" />
+              </div>
+              <p className="mb-2 font-semibold leading-snug">{quote}</p>
+              <p className="text-sm leading-relaxed text-muted-foreground">{body}</p>
+            </div>
+          ))}
         </div>
 
-        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-          {useCases.map((useCase, index) => (
-            <Card
-              key={index}
-              className={`border-2 p-8 ${useCase.color} hover-elevate`}
-              data-testid={`card-usecase-${index}`}
-            >
-              <div className="mb-4 flex h-12 w-12 items-center justify-center rounded-xl bg-foreground/10">
-                <span className="text-2xl font-bold text-foreground">"</span>
-              </div>
-              <h3 className="mb-2 text-xl font-bold">{useCase.title}</h3>
-              <p className="mb-4 font-serif italic text-muted-foreground">{useCase.example}</p>
-              <p className="text-sm text-muted-foreground">{useCase.description}</p>
-            </Card>
-          ))}
+        <div className="mt-14 grid overflow-hidden rounded-3xl border md:grid-cols-2">
+          <img
+            src={bagsPhoto}
+            alt="Shopper carrying shopping bags"
+            className="h-60 w-full object-cover md:h-full md:min-h-[340px]"
+            loading="lazy"
+            width={900}
+            height={534}
+          />
+          <div className="flex flex-col justify-center bg-card p-8 md:p-12">
+            <h3 className="mb-3 text-2xl font-extrabold sm:text-[1.75rem]">No card? No problem.</h3>
+            <p className="text-lg leading-relaxed text-muted-foreground">
+              Teens, gift-givers and employees often can’t pay with their own card. Payforme turns those abandoned
+              carts into paid orders.
+            </p>
+          </div>
         </div>
       </div>
     </section>

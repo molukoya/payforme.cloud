@@ -257,7 +257,7 @@ export default function AdminSubscriptions() {
 
   if (adminLoading) {
     return (
-      <div className="min-h-screen bg-slate-900 flex items-center justify-center">
+      <div className="min-h-screen bg-foreground flex items-center justify-center">
         <Spinner size="lg" className="text-white" />
       </div>
     );
@@ -313,20 +313,20 @@ export default function AdminSubscriptions() {
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-slate-900 to-slate-800">
-      <header className="border-b border-slate-700 bg-slate-800/50">
+    <div className="min-h-screen bg-surface">
+      <header className="border-b border-border bg-foreground">
         <div className="container mx-auto flex items-center justify-between px-4 py-4">
           <div className="flex items-center gap-3">
             <LogoMark className="h-10 w-10" title="Payforme" />
             <div>
               <h1 className="text-xl font-bold text-white">Subscription Management</h1>
-              <p className="text-sm text-slate-400">Platform Settings & Tiers</p>
+              <p className="text-sm text-subtle">Platform Settings & Tiers</p>
             </div>
           </div>
           <Link href="/admin/dashboard">
             <Button 
               variant="ghost" 
-              className="text-slate-300 hover:text-white hover:bg-slate-700"
+              className="text-subtle hover:text-white hover:bg-foreground"
               data-testid="link-back-dashboard"
             >
               <ArrowLeft className="mr-2 h-4 w-4" />
@@ -338,10 +338,10 @@ export default function AdminSubscriptions() {
 
       <main className="container mx-auto max-w-5xl px-4 py-8">
         <Tabs value={activeTab} onValueChange={setActiveTab} className="w-full">
-          <TabsList className="grid w-full grid-cols-2 bg-slate-800 border border-slate-700">
+          <TabsList className="grid w-full grid-cols-2 bg-foreground border border-border">
             <TabsTrigger 
               value="settings" 
-              className="data-[state=active]:bg-slate-700 data-[state=active]:text-white"
+              className="data-[state=active]:bg-foreground data-[state=active]:text-white"
               data-testid="tab-platform-settings"
             >
               <CreditCard className="mr-2 h-4 w-4" />
@@ -349,7 +349,7 @@ export default function AdminSubscriptions() {
             </TabsTrigger>
             <TabsTrigger 
               value="tiers" 
-              className="data-[state=active]:bg-slate-700 data-[state=active]:text-white"
+              className="data-[state=active]:bg-foreground data-[state=active]:text-white"
               data-testid="tab-subscription-tiers"
             >
               <Layers className="mr-2 h-4 w-4" />
@@ -358,13 +358,13 @@ export default function AdminSubscriptions() {
           </TabsList>
 
           <TabsContent value="settings" className="mt-6">
-            <Card className="bg-slate-800/50 border-slate-700">
+            <Card className="bg-foreground border-border">
               <CardHeader>
                 <CardTitle className="flex items-center gap-2 text-white">
                   <Key className="h-5 w-5" />
                   Stripe API Keys
                 </CardTitle>
-                <CardDescription className="text-slate-400">
+                <CardDescription className="text-subtle">
                   Configure the platform Stripe keys for merchant subscription billing.
                 </CardDescription>
               </CardHeader>
@@ -376,13 +376,13 @@ export default function AdminSubscriptions() {
                 ) : (
                   <>
                     <div className="space-y-3">
-                      <Label className="text-slate-200">Stripe Public Key</Label>
+                      <Label className="text-subtle">Stripe Public Key</Label>
                       <div className="flex gap-3">
                         <Input
                           placeholder={publicKeySetting?.hasValue ? maskValue(publicKeySetting.value || "pk_...") : "pk_..."}
                           value={stripePublicKey}
                           onChange={(e) => setStripePublicKey(e.target.value)}
-                          className="bg-slate-700/50 border-slate-600 text-white placeholder:text-slate-500 flex-1"
+                          className="bg-foreground border-border text-white placeholder:text-muted-foreground flex-1"
                           data-testid="input-stripe-public-key"
                         />
                         <Button 
@@ -394,7 +394,7 @@ export default function AdminSubscriptions() {
                         </Button>
                       </div>
                       {publicKeySetting?.hasValue && (
-                        <p className="text-xs text-green-500 flex items-center gap-1">
+                        <p className="text-xs text-success flex items-center gap-1">
                           <Check className="h-3 w-3" />
                           Public key is configured
                         </p>
@@ -402,14 +402,14 @@ export default function AdminSubscriptions() {
                     </div>
 
                     <div className="space-y-3">
-                      <Label className="text-slate-200">Stripe Secret Key</Label>
+                      <Label className="text-subtle">Stripe Secret Key</Label>
                       <div className="flex gap-3">
                         <Input
                           type="password"
                           placeholder={secretKeySetting?.hasValue ? "••••••••" : "sk_..."}
                           value={stripeSecretKey}
                           onChange={(e) => setStripeSecretKey(e.target.value)}
-                          className="bg-slate-700/50 border-slate-600 text-white placeholder:text-slate-500 flex-1"
+                          className="bg-foreground border-border text-white placeholder:text-muted-foreground flex-1"
                           data-testid="input-stripe-secret-key"
                         />
                         <Button 
@@ -421,7 +421,7 @@ export default function AdminSubscriptions() {
                         </Button>
                       </div>
                       {secretKeySetting?.hasValue && (
-                        <p className="text-xs text-green-500 flex items-center gap-1">
+                        <p className="text-xs text-success flex items-center gap-1">
                           <Check className="h-3 w-3" />
                           Secret key is configured (encrypted)
                         </p>
@@ -443,12 +443,12 @@ export default function AdminSubscriptions() {
                     Create Tier
                   </Button>
                 </DialogTrigger>
-                <DialogContent className="bg-slate-800 border-slate-700 text-white max-w-lg">
+                <DialogContent className="bg-foreground border-border text-white max-w-lg">
                   <DialogHeader>
                     <DialogTitle className="text-white">
                       {editingTier ? "Edit Subscription Tier" : "Create Subscription Tier"}
                     </DialogTitle>
-                    <DialogDescription className="text-slate-400">
+                    <DialogDescription className="text-subtle">
                       {editingTier ? "Update the tier details below." : "Add a new subscription tier for merchants."}
                     </DialogDescription>
                   </DialogHeader>
@@ -460,12 +460,12 @@ export default function AdminSubscriptions() {
                           name="name"
                           render={({ field }) => (
                             <FormItem>
-                              <FormLabel className="text-slate-200">Name (slug)</FormLabel>
+                              <FormLabel className="text-subtle">Name (slug)</FormLabel>
                               <FormControl>
                                 <Input 
                                   placeholder="pro" 
                                   {...field} 
-                                  className="bg-slate-700/50 border-slate-600 text-white"
+                                  className="bg-foreground border-border text-white"
                                   data-testid="input-tier-name"
                                 />
                               </FormControl>
@@ -478,12 +478,12 @@ export default function AdminSubscriptions() {
                           name="displayName"
                           render={({ field }) => (
                             <FormItem>
-                              <FormLabel className="text-slate-200">Display Name</FormLabel>
+                              <FormLabel className="text-subtle">Display Name</FormLabel>
                               <FormControl>
                                 <Input 
                                   placeholder="Pro Plan" 
                                   {...field} 
-                                  className="bg-slate-700/50 border-slate-600 text-white"
+                                  className="bg-foreground border-border text-white"
                                   data-testid="input-tier-display-name"
                                 />
                               </FormControl>
@@ -497,12 +497,12 @@ export default function AdminSubscriptions() {
                         name="description"
                         render={({ field }) => (
                           <FormItem>
-                            <FormLabel className="text-slate-200">Description</FormLabel>
+                            <FormLabel className="text-subtle">Description</FormLabel>
                             <FormControl>
                               <Textarea 
                                 placeholder="Best for growing businesses..." 
                                 {...field} 
-                                className="bg-slate-700/50 border-slate-600 text-white resize-none"
+                                className="bg-foreground border-border text-white resize-none"
                                 data-testid="input-tier-description"
                               />
                             </FormControl>
@@ -516,12 +516,12 @@ export default function AdminSubscriptions() {
                           name="monthlyPrice"
                           render={({ field }) => (
                             <FormItem>
-                              <FormLabel className="text-slate-200">Monthly Price ($)</FormLabel>
+                              <FormLabel className="text-subtle">Monthly Price ($)</FormLabel>
                               <FormControl>
                                 <Input 
                                   placeholder="29.99" 
                                   {...field} 
-                                  className="bg-slate-700/50 border-slate-600 text-white"
+                                  className="bg-foreground border-border text-white"
                                   data-testid="input-tier-monthly-price"
                                 />
                               </FormControl>
@@ -534,12 +534,12 @@ export default function AdminSubscriptions() {
                           name="yearlyPrice"
                           render={({ field }) => (
                             <FormItem>
-                              <FormLabel className="text-slate-200">Yearly Price ($)</FormLabel>
+                              <FormLabel className="text-subtle">Yearly Price ($)</FormLabel>
                               <FormControl>
                                 <Input 
                                   placeholder="299.99" 
                                   {...field} 
-                                  className="bg-slate-700/50 border-slate-600 text-white"
+                                  className="bg-foreground border-border text-white"
                                   data-testid="input-tier-yearly-price"
                                 />
                               </FormControl>
@@ -553,12 +553,12 @@ export default function AdminSubscriptions() {
                         name="features"
                         render={({ field }) => (
                           <FormItem>
-                            <FormLabel className="text-slate-200">Features (comma-separated)</FormLabel>
+                            <FormLabel className="text-subtle">Features (comma-separated)</FormLabel>
                             <FormControl>
                               <Input 
                                 placeholder="Unlimited transactions, Priority support, API access" 
                                 {...field} 
-                                className="bg-slate-700/50 border-slate-600 text-white"
+                                className="bg-foreground border-border text-white"
                                 data-testid="input-tier-features"
                               />
                             </FormControl>
@@ -572,12 +572,12 @@ export default function AdminSubscriptions() {
                           name="transactionLimit"
                           render={({ field }) => (
                             <FormItem>
-                              <FormLabel className="text-slate-200">Tx Limit</FormLabel>
+                              <FormLabel className="text-subtle">Tx Limit</FormLabel>
                               <FormControl>
                                 <Input 
                                   placeholder="1000" 
                                   {...field} 
-                                  className="bg-slate-700/50 border-slate-600 text-white"
+                                  className="bg-foreground border-border text-white"
                                   data-testid="input-tier-transaction-limit"
                                 />
                               </FormControl>
@@ -590,12 +590,12 @@ export default function AdminSubscriptions() {
                           name="maxTransactionAmount"
                           render={({ field }) => (
                             <FormItem>
-                              <FormLabel className="text-slate-200">Max Amount ($)</FormLabel>
+                              <FormLabel className="text-subtle">Max Amount ($)</FormLabel>
                               <FormControl>
                                 <Input 
                                   placeholder="5000" 
                                   {...field} 
-                                  className="bg-slate-700/50 border-slate-600 text-white"
+                                  className="bg-foreground border-border text-white"
                                   data-testid="input-tier-max-amount"
                                 />
                               </FormControl>
@@ -608,12 +608,12 @@ export default function AdminSubscriptions() {
                           name="sortOrder"
                           render={({ field }) => (
                             <FormItem>
-                              <FormLabel className="text-slate-200">Sort Order</FormLabel>
+                              <FormLabel className="text-subtle">Sort Order</FormLabel>
                               <FormControl>
                                 <Input 
                                   placeholder="0" 
                                   {...field} 
-                                  className="bg-slate-700/50 border-slate-600 text-white"
+                                  className="bg-foreground border-border text-white"
                                   data-testid="input-tier-sort-order"
                                 />
                               </FormControl>
@@ -647,18 +647,18 @@ export default function AdminSubscriptions() {
             ) : tiers && tiers.length > 0 ? (
               <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
                 {tiers.map((tier) => (
-                  <Card key={tier.id} className="bg-slate-800/50 border-slate-700" data-testid={`card-tier-${tier.id}`}>
+                  <Card key={tier.id} className="bg-foreground border-border" data-testid={`card-tier-${tier.id}`}>
                     <CardHeader className="pb-3">
                       <div className="flex items-start justify-between gap-2">
                         <div>
                           <CardTitle className="text-lg text-white">{tier.displayName}</CardTitle>
-                          <p className="text-xs text-slate-500 mt-1">{tier.name}</p>
+                          <p className="text-xs text-muted-foreground mt-1">{tier.name}</p>
                         </div>
                         <div className="flex gap-1">
                           <Button 
                             size="icon" 
                             variant="ghost" 
-                            className="h-8 w-8 text-slate-400 hover:text-white hover:bg-slate-700"
+                            className="h-8 w-8 text-subtle hover:text-white hover:bg-foreground"
                             onClick={() => openEditDialog(tier)}
                             data-testid={`button-edit-tier-${tier.id}`}
                           >
@@ -669,26 +669,26 @@ export default function AdminSubscriptions() {
                               <Button 
                                 size="icon" 
                                 variant="ghost" 
-                                className="h-8 w-8 text-slate-400 hover:text-red-400 hover:bg-slate-700"
+                                className="h-8 w-8 text-subtle hover:text-destructive hover:bg-foreground"
                                 data-testid={`button-delete-tier-${tier.id}`}
                               >
                                 <Trash2 className="h-4 w-4" />
                               </Button>
                             </AlertDialogTrigger>
-                            <AlertDialogContent className="bg-slate-800 border-slate-700">
+                            <AlertDialogContent className="bg-foreground border-border">
                               <AlertDialogHeader>
                                 <AlertDialogTitle className="text-white">Delete Tier</AlertDialogTitle>
-                                <AlertDialogDescription className="text-slate-400">
+                                <AlertDialogDescription className="text-subtle">
                                   Are you sure you want to delete "{tier.displayName}"? This action cannot be undone.
                                 </AlertDialogDescription>
                               </AlertDialogHeader>
                               <AlertDialogFooter>
-                                <AlertDialogCancel className="bg-slate-700 border-slate-600 text-white hover:bg-slate-600">
+                                <AlertDialogCancel className="bg-foreground border-border text-white hover:bg-muted-foreground">
                                   Cancel
                                 </AlertDialogCancel>
                                 <AlertDialogAction
                                   onClick={() => deleteTierMutation.mutate(tier.id)}
-                                  className="bg-red-600 hover:bg-red-700"
+                                  className="bg-destructive hover:bg-destructive"
                                   data-testid={`button-confirm-delete-tier-${tier.id}`}
                                 >
                                   Delete
@@ -701,21 +701,21 @@ export default function AdminSubscriptions() {
                     </CardHeader>
                     <CardContent className="space-y-4">
                       <div className="flex items-baseline gap-2">
-                        <DollarSign className="h-4 w-4 text-slate-400" />
+                        <DollarSign className="h-4 w-4 text-subtle" />
                         <span className="text-2xl font-bold text-white">${tier.monthlyPrice}</span>
-                        <span className="text-sm text-slate-400">/mo</span>
-                        <span className="text-sm text-slate-500 ml-2">(${tier.yearlyPrice}/yr)</span>
+                        <span className="text-sm text-subtle">/mo</span>
+                        <span className="text-sm text-muted-foreground ml-2">(${tier.yearlyPrice}/yr)</span>
                       </div>
                       
                       {tier.description && (
-                        <p className="text-sm text-slate-400">{tier.description}</p>
+                        <p className="text-sm text-subtle">{tier.description}</p>
                       )}
 
                       <div className="space-y-2">
                         {parseFeatures(tier.features).map((feature, i) => (
                           <div key={i} className="flex items-center gap-2 text-sm">
-                            <Check className="h-3 w-3 text-green-500 flex-shrink-0" />
-                            <span className="text-slate-300">{feature}</span>
+                            <Check className="h-3 w-3 text-success flex-shrink-0" />
+                            <span className="text-subtle">{feature}</span>
                           </div>
                         ))}
                       </div>
@@ -737,11 +737,11 @@ export default function AdminSubscriptions() {
                 ))}
               </div>
             ) : (
-              <Card className="bg-slate-800/50 border-slate-700">
+              <Card className="bg-foreground border-border">
                 <CardContent className="py-12 text-center">
-                  <Layers className="h-12 w-12 mx-auto text-slate-600 mb-4" />
-                  <p className="text-slate-400">No subscription tiers yet</p>
-                  <p className="text-sm text-slate-500 mt-1">Create your first tier to get started</p>
+                  <Layers className="h-12 w-12 mx-auto text-muted-foreground mb-4" />
+                  <p className="text-subtle">No subscription tiers yet</p>
+                  <p className="text-sm text-muted-foreground mt-1">Create your first tier to get started</p>
                 </CardContent>
               </Card>
             )}

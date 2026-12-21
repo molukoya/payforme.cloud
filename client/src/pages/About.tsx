@@ -1,48 +1,47 @@
+import { Link } from "wouter";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
-import { Card } from "@/components/ui/card";
+import PageHero from "@/components/PageHero";
+import { Button } from "@/components/ui/button";
+
+const sections = [
+  {
+    title: "Why we built it",
+    body: "A lot of online orders are paid for by someone other than the shopper: a parent, a partner, a manager, a friend. Normal checkouts assume the shopper pays, so these orders turn into screenshots, bank transfers and abandoned carts.",
+  },
+  {
+    title: "What Payforme does",
+    body: "Payforme adds a “Send to payer” option at checkout. The shopper picks the items, the payer gets a secure link, checks the order and pays by card. The payer never needs an account.",
+  },
+  {
+    title: "How it’s built",
+    body: "Card payments run on Stripe, so card details go straight to Stripe and never touch the store or Payforme’s servers. Merchants add Payforme with one API call and track every request in their dashboard.",
+  },
+];
 
 export default function About() {
   return (
     <div className="min-h-screen bg-background">
       <Header />
-      <main className="pt-20">
-        <section className="relative w-full gradient-primary py-20 md:py-28">
-          <div className="container mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-            <div className="text-center text-white">
-              <h1 className="mb-4 text-5xl font-bold tracking-tight sm:text-6xl md:text-7xl">
-                About Payforme
-              </h1>
-              <p className="mx-auto max-w-2xl text-xl opacity-90 md:text-2xl">
-                Making payments flexible for everyone. We enable third-party checkout experiences that work for real-life situations.
-              </p>
-            </div>
-          </div>
-        </section>
-
-        <section className="w-full py-24 md:py-32 bg-muted/30">
-          <div className="container mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
-            <div className="space-y-12">
-              <div>
-                <h2 className="mb-6 text-4xl font-bold">Our Mission</h2>
-                <p className="text-xl leading-relaxed text-muted-foreground">
-                  Payforme empowers merchants to offer flexible payment options and helps customers get what they need, when they need it. We believe payment should adapt to real-life situations—gifts, family support, shared purchases, and more.
-                </p>
+      <main>
+        <PageHero
+          eyebrow="About Payforme"
+          title="Checkout that lets someone else pay."
+          lead="We make it simple for one person to shop and another to pay, without sharing cards or passwords."
+        />
+        <section className="py-16 md:py-20">
+          <div className="mx-auto max-w-4xl space-y-12 px-5 sm:px-8">
+            {sections.map((s) => (
+              <div key={s.title}>
+                <h2 className="mb-3 text-2xl sm:text-3xl">{s.title}</h2>
+                <p className="text-lg leading-relaxed text-muted-foreground">{s.body}</p>
               </div>
-
-              <div>
-                <h2 className="mb-6 text-4xl font-bold">How We're Different</h2>
-                <p className="text-xl leading-relaxed text-muted-foreground">
-                  Unlike traditional payment processors, Payforme specializes in third-party checkout. Our platform is built from the ground up to handle the unique challenges of someone paying for someone else. No forced account creation. No complex approval flows. Just simple, secure third-party payments.
-                </p>
-              </div>
-
-              <Card className="border-2 border-primary p-10">
-                <h2 className="mb-6 text-4xl font-bold">Built for Scale</h2>
-                <p className="text-xl leading-relaxed text-muted-foreground">
-                  From small online stores to enterprise ecommerce platforms, Payforme handles millions of transactions with bank-level security and 99.99% uptime. Our API is battle-tested and developer-friendly.
-                </p>
-              </Card>
+            ))}
+            <div className="flex flex-col gap-3 rounded-2xl border bg-surface p-8 sm:flex-row sm:items-center sm:justify-between">
+              <p className="text-lg font-semibold">See the whole flow in a minute.</p>
+              <Link href="/demo-store">
+                <Button className="h-11 rounded-[10px] px-5" data-testid="button-try-demo-about">Try the live demo</Button>
+              </Link>
             </div>
           </div>
         </section>

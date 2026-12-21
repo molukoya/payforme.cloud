@@ -1,82 +1,43 @@
+import { Link } from "wouter";
+import { CreditCard, Link2, ShieldCheck, UserX } from "lucide-react";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
-import { Card } from "@/components/ui/card";
-import { CheckCircle, Shield, Zap, CreditCard } from "lucide-react";
-import { Link } from "wouter";
+import PageHero from "@/components/PageHero";
 import { Button } from "@/components/ui/button";
 
-export default function LearnMore() {
-  const features = [
-    {
-      icon: CreditCard,
-      title: "Third-Party Payments",
-      description: "Enable customers to request someone else to complete payment. Perfect for gifts, family support, and shared purchases.",
-    },
-    {
-      icon: Zap,
-      title: "Instant Integration",
-      description: "Simple API integration takes minutes. Drop-in checkout widget or custom implementation. Your choice.",
-    },
-    {
-      icon: Shield,
-      title: "Secure & Compliant",
-      description: "Bank-level encryption. PCI-DSS compliant. Fraud protection built-in. Your customers stay safe.",
-    },
-    {
-      icon: CheckCircle,
-      title: "No Signup Required",
-      description: "Payers complete checkout instantly. 4-digit PIN for order tracking. Zero friction, maximum conversion.",
-    },
-  ];
+const features = [
+  { icon: Link2, title: "A secure link for the payer", body: "The payer gets the order by email or text message, with every item and the total, before they pay." },
+  { icon: UserX, title: "No account for the payer", body: "They open the link, check the order and pay. Nothing to sign up for, nothing to download." },
+  { icon: CreditCard, title: "Card payments by Stripe", body: "Payments are processed by Stripe. Card details never touch the store or Payforme’s servers." },
+  { icon: ShieldCheck, title: "Merchant dashboard", body: "See every request, its status and payouts in one place, and cancel requests that are no longer needed." },
+];
 
+export default function LearnMore() {
   return (
     <div className="min-h-screen bg-background">
       <Header />
-      <main className="pt-20">
-        <section className="w-full gradient-primary py-32 text-white">
-          <div className="container mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-            <div className="max-w-4xl">
-              <h1 className="mb-6 text-6xl font-bold tracking-tight sm:text-7xl md:text-8xl">
-                Payment processing reimagined
-              </h1>
-              <p className="mb-8 text-2xl opacity-90">
-                Payforme enables third-party payments at checkout. Someone else completes the purchase while your customer shops.
-              </p>
-              <Link href="/demo-store">
-                <Button size="lg" variant="secondary" className="h-16 rounded-full px-12 text-xl" data-testid="button-try-demo">
-                  Try Live Demo
-                </Button>
-              </Link>
-            </div>
+      <main>
+        <PageHero
+          eyebrow="Learn more"
+          title="One person shops. Another pays."
+          lead="Payforme adds a “Send to payer” option to any checkout, so orders paid for by someone else don’t get lost."
+        />
+        <section className="py-16 md:py-20">
+          <div className="mx-auto grid max-w-5xl gap-5 px-5 sm:px-8 md:grid-cols-2">
+            {features.map(({ icon: Icon, title, body }) => (
+              <div key={title} className="rounded-2xl border p-7" data-testid={`card-feature-${title.toLowerCase().replace(/\s+/g, "-")}`}>
+                <div className="mb-4 grid h-10 w-10 place-items-center rounded-[10px] bg-primary-tint">
+                  <Icon className="h-5 w-5 text-primary-dark" />
+                </div>
+                <h2 className="mb-2 text-xl">{title}</h2>
+                <p className="leading-relaxed text-muted-foreground">{body}</p>
+              </div>
+            ))}
           </div>
-        </section>
-
-        <section className="w-full py-24 md:py-32">
-          <div className="container mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-            <div className="mb-16 text-center">
-              <h2 className="mb-6 text-5xl font-bold tracking-tight sm:text-6xl">
-                Why Payforme?
-              </h2>
-              <p className="mx-auto max-w-2xl text-xl text-muted-foreground">
-                Modern payment solution for modern commerce
-              </p>
-            </div>
-
-            <div className="grid gap-8 md:grid-cols-2">
-              {features.map((feature) => (
-                <Card
-                  key={feature.title}
-                  className="border-2 p-10 hover:border-primary hover-elevate"
-                  data-testid={`card-feature-${feature.title.toLowerCase().replace(/\s+/g, '-')}`}
-                >
-                  <div className="mb-6 flex h-16 w-16 items-center justify-center rounded-2xl gradient-primary">
-                    <feature.icon className="h-8 w-8 text-white" />
-                  </div>
-                  <h3 className="mb-4 text-2xl font-bold">{feature.title}</h3>
-                  <p className="text-lg text-muted-foreground">{feature.description}</p>
-                </Card>
-              ))}
-            </div>
+          <div className="mt-12 text-center">
+            <Link href="/demo-store">
+              <Button size="lg" className="h-12 rounded-[10px] px-6" data-testid="button-try-demo">Try the live demo</Button>
+            </Link>
           </div>
         </section>
       </main>

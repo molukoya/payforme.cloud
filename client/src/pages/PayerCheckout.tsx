@@ -1,45 +1,46 @@
 import { Logo } from "@/components/Logo";
 import { useState } from "react";
 import { useParams, useLocation, Link } from "wouter";
-import { useQuery, useMutation } from "@tanstack/react-query";
-import { Card } from "@/components/ui/card";
+import type React from "react";
+import { useQuery } from "@tanstack/react-query";
 import { Button } from "@/components/ui/button";
-import { Badge } from "@/components/ui/badge";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { Lock, CreditCard, Shield, AlertCircle, CheckCircle, ArrowLeft } from "lucide-react";
+import { Lock, Shield, AlertCircle, CheckCircle, XCircle } from "lucide-react";
 import { Spinner } from "@/components/ui/spinner";
 import { useToast } from "@/hooks/use-toast";
 import { Elements, CardElement, useStripe, useElements } from "@stripe/react-stripe-js";
 import { loadStripe } from "@stripe/stripe-js";
-import { apiRequest } from "@/lib/queryClient";
+import { apiRequest, queryClient } from "@/lib/queryClient";
+import { DEMO_STORE_NAME } from "@/lib/demoStore";
 import type { PaymentRequestWithItems } from "@shared/schema";
 
-function DemoHeader({ text }: { text: string }) {
+function PayerShell({ children }: { children: React.ReactNode }) {
   return (
-    <>
-      <div className="fixed top-4 left-4 z-50">
-        <Link href="/">
-          <Button 
-            size="icon" 
-            variant="outline" 
-            className="h-12 w-12 rounded-full shadow-lg bg-background/95 backdrop-blur"
-            data-testid="button-back-home"
-          >
-            <ArrowLeft className="h-5 w-5" />
-          </Button>
-        </Link>
-      </div>
-      <div className="border-b-2 border-accent/20 bg-gradient-to-r from-accent/10 to-accent/5 py-3 pt-6">
-        <div className="container mx-auto px-4 text-center">
-          <div className="flex items-center justify-center gap-2">
-            <Logo markClassName="h-7 w-7" wordmarkClassName="text-xl" className="mr-2 gap-2" />
-            <Badge className="bg-accent">Demo Payment</Badge>
-            <span className="text-sm text-muted-foreground">{text}</span>
-          </div>
+    <div className="min-h-screen bg-surface">
+      <header className="border-b bg-background">
+        <div className="mx-auto flex h-16 max-w-3xl items-center justify-between px-5">
+          <Link href="/" aria-label="Payforme home">
+            <Logo markClassName="h-8 w-8" wordmarkClassName="text-xl" className="gap-2" />
+          </Link>
+          <span className="inline-flex items-center gap-1.5 text-sm text-muted-foreground">
+            <Lock className="h-4 w-4" /> Secure payment
+          </span>
         </div>
-      </div>
-    </>
+      </header>
+      <main className="mx-auto max-w-3xl px-5 py-10 md:py-14">{children}</main>
+    </div>
+  );
+}
+
+function StatusCard({ icon, tone, title, body }: { icon: React.ReactNode; tone: "success" | "destructive" | "muted"; title: string; body: string }) {
+  const toneClass = tone === "success" ? "bg-success-tint text-success" : tone === "destructive" ? "bg-destructive-tint text-destructive" : "bg-muted text-muted-foreground";
+  return (
+    <div className="mx-auto max-w-md rounded-2xl border bg-card p-10 text-center">
+      <div className={`mx-auto mb-5 grid h-14 w-14 place-items-center rounded-2xl ${toneClass}`}>{icon}</div>
+      <h1 className="mb-2 text-2xl">{title}</h1>
+      <p className="text-muted-foreground">{body}</p>
+    </div>
   );
 }
 
@@ -54,11 +55,30 @@ function PayerCheckoutContent() {
   const [payerEmail, setPayerEmail] = useState("");
   const [cardholderName, setCardholderName] = useState("");
   const [isProcessing, setIsProcessing] = useState(false);
+  const [isDeclining, setIsDeclining] = useState(false);
+  const [confirmDecline, setConfirmDecline] = useState(false);
 
   // Fetch payment request
   const { data: paymentRequest, isLoading, error } = useQuery<PaymentRequestWithItems>({
     queryKey: ['/api/payment-requests', id],
   });
+
+  const handleDecline = async () => {
+    setIsDeclining(true);
+    try {
+      await apiRequest('POST', `/api/payment-requests/${id}/decline`, {});
+      await queryClient.invalidateQueries({ queryKey: ['/api/payment-requests', id] });
+      toast({ title: "Request declined", description: "We let the shopper know." });
+    } catch (error: any) {
+      toast({
+        title: "Could not decline",
+        description: error.message || "Please try again.",
+        variant: "destructive",
+      });
+    } finally {
+      setIsDeclining(false);
+    }
+  };
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -144,200 +164,198 @@ function PayerCheckoutContent() {
 
   if (isLoading) {
     return (
-      <div className="min-h-screen bg-background">
-        <DemoHeader text="Loading payment..." />
-        <main className="flex min-h-[60vh] items-center justify-center py-12">
-          <Card className="w-full max-w-md border-2 p-12 text-center">
-            <Spinner size="lg" className="mx-auto mb-4" />
-            <p className="text-lg text-muted-foreground">Loading payment request...</p>
-          </Card>
-        </main>
-      </div>
+      <PayerShell>
+        <div className="mx-auto max-w-md rounded-2xl border bg-card p-10 text-center">
+          <Spinner size="lg" className="mx-auto mb-4" />
+          <p className="text-muted-foreground">Loading payment request…</p>
+        </div>
+      </PayerShell>
     );
   }
 
   if (error || !paymentRequest) {
     return (
-      <div className="min-h-screen bg-background">
-        <DemoHeader text="Payment not found" />
-        <main className="flex min-h-[60vh] items-center justify-center py-12">
-          <Card className="w-full max-w-md border-2 p-12 text-center">
-            <div className="mb-6 flex justify-center">
-              <div className="flex h-20 w-20 items-center justify-center rounded-2xl bg-destructive/10">
-                <AlertCircle className="h-10 w-10 text-destructive" />
-              </div>
-            </div>
-            <h2 className="mb-4 text-2xl font-bold">Payment Request Not Found</h2>
-            <p className="text-muted-foreground">
-              This payment link may have expired or is invalid.
-            </p>
-          </Card>
-        </main>
-      </div>
+      <PayerShell>
+        <StatusCard
+          icon={<AlertCircle className="h-7 w-7" />}
+          tone="destructive"
+          title="Payment request not found"
+          body="This link may be wrong or the request was removed. Ask the shopper to send it again."
+        />
+      </PayerShell>
     );
   }
 
   if (paymentRequest.status === "paid") {
     return (
-      <div className="min-h-screen bg-background">
-        <DemoHeader text="Payment already completed" />
-        <main className="flex min-h-[60vh] items-center justify-center py-12">
-          <Card className="w-full max-w-md border-2 p-12 text-center">
-            <div className="mb-6 flex justify-center">
-              <div className="flex h-20 w-20 items-center justify-center rounded-2xl bg-success/10">
-                <CheckCircle className="h-10 w-10 text-success" />
-              </div>
-            </div>
-            <h2 className="mb-4 text-2xl font-bold">Already Paid</h2>
-            <p className="text-muted-foreground">
-              This payment request has already been completed.
-            </p>
-          </Card>
-        </main>
-      </div>
+      <PayerShell>
+        <StatusCard
+          icon={<CheckCircle className="h-7 w-7" />}
+          tone="success"
+          title="Already paid"
+          body="This request has been paid. Nothing more to do."
+        />
+      </PayerShell>
     );
   }
 
+  if (paymentRequest.status === "cancelled") {
+    return (
+      <PayerShell>
+        <StatusCard
+          icon={<XCircle className="h-7 w-7" />}
+          tone="muted"
+          title="Request closed"
+          body="This request was declined or cancelled, so it can no longer be paid."
+        />
+      </PayerShell>
+    );
+  }
+
+  const total = parseFloat(paymentRequest.total).toFixed(2);
+  const itemCount = paymentRequest.items.reduce((n, item) => n + item.quantity, 0);
+  const storeName = paymentRequest.merchantId ? "the store" : DEMO_STORE_NAME;
+
   return (
-    <div className="min-h-screen bg-background">
-      <DemoHeader text="Complete your payment securely" />
-      <main className="py-12">
-        <div className="mx-auto max-w-6xl space-y-8 p-6">
-          <Card className="border-2 border-primary/20 bg-gradient-to-r from-primary/5 to-secondary/5 p-8">
-            <div className="flex items-center gap-4">
-              <div className="flex h-16 w-16 items-center justify-center rounded-2xl bg-gradient-to-br from-primary to-secondary">
-                <Lock className="h-8 w-8 text-white" />
+    <PayerShell>
+      <div className="overflow-hidden rounded-2xl border bg-card shadow-[0_20px_40px_-20px_hsl(var(--foreground)/0.15)]">
+        <div className="flex items-center gap-4 border-b bg-primary-tint px-6 py-5">
+          <div className="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-primary text-lg font-bold uppercase text-white">
+            {paymentRequest.buyerEmail.charAt(0)}
+          </div>
+          <p className="text-[15px] leading-snug">
+            <b className="break-all">{paymentRequest.buyerEmail}</b> asked you to pay for {itemCount} {itemCount === 1 ? "item" : "items"} from{" "}
+            <b>{storeName}</b>.
+          </p>
+        </div>
+
+        <div className="grid md:grid-cols-[1fr_1.1fr]">
+          <div className="border-b p-6 md:border-b-0 md:border-r">
+            <h2 className="mb-4 text-lg">Order</h2>
+            <ul className="divide-y">
+              {paymentRequest.items.map((item, index) => (
+                <li key={item.id} className="flex items-center gap-3 py-3" data-testid={`item-${index}`}>
+                  {item.image ? (
+                    <img src={item.image} alt="" className="h-12 w-12 shrink-0 rounded-[10px] border object-cover" />
+                  ) : (
+                    <div className="h-12 w-12 shrink-0 rounded-[10px] border bg-muted" />
+                  )}
+                  <div className="min-w-0 flex-1">
+                    <p className="truncate text-sm font-semibold">{item.name}</p>
+                    <p className="text-sm text-muted-foreground">Qty {item.quantity}</p>
+                  </div>
+                  <span className="text-sm font-semibold">${(parseFloat(item.price) * item.quantity).toFixed(2)}</span>
+                </li>
+              ))}
+            </ul>
+            <div className="mt-3 space-y-2 border-t pt-4 text-sm">
+              <div className="flex justify-between">
+                <span className="text-muted-foreground">Subtotal</span>
+                <span>${parseFloat(paymentRequest.subtotal).toFixed(2)}</span>
               </div>
-              <div>
-                <h2 className="text-2xl font-bold">Secure Payment Request</h2>
-                <p className="text-muted-foreground">from {paymentRequest.buyerEmail}</p>
+              <div className="flex justify-between">
+                <span className="text-muted-foreground">Tax</span>
+                <span>${parseFloat(paymentRequest.tax).toFixed(2)}</span>
               </div>
-            </div>
-          </Card>
-
-          <div className="grid gap-8 lg:grid-cols-5">
-            <div className="lg:col-span-3">
-              <Card className="border-2 p-8">
-                <div className="mb-8 flex items-center gap-3">
-                  <CreditCard className="h-6 w-6 text-primary" />
-                  <h3 className="text-2xl font-bold">Payment Details</h3>
-                </div>
-
-                <form onSubmit={handleSubmit} className="space-y-6">
-                  <div>
-                    <Label htmlFor="payer-email" className="text-base font-semibold">Your Email</Label>
-                    <Input
-                      id="payer-email"
-                      type="email"
-                      placeholder="you@example.com"
-                      value={payerEmail}
-                      onChange={(e) => setPayerEmail(e.target.value)}
-                      required
-                      data-testid="input-payer-email"
-                      className="mt-2 h-12"
-                    />
-                  </div>
-
-                  <div>
-                    <Label className="text-base font-semibold">Card Information</Label>
-                    <div className="mt-2 rounded-lg border bg-background p-4" data-testid="stripe-card-element">
-                      <CardElement
-                        options={{
-                          style: {
-                            base: {
-                              fontSize: '16px',
-                              color: 'hsl(var(--foreground))',
-                              '::placeholder': {
-                                color: 'hsl(var(--muted-foreground))',
-                              },
-                            },
-                            invalid: {
-                              color: 'hsl(var(--destructive))',
-                            },
-                          },
-                        }}
-                      />
-                    </div>
-                    <p className="mt-2 text-xs text-muted-foreground">
-                      Use test card: 4242 4242 4242 4242, any future expiry, any CVC
-                    </p>
-                  </div>
-
-                  <div>
-                    <Label htmlFor="cardholder-name" className="text-base font-semibold">Cardholder Name</Label>
-                    <Input
-                      id="cardholder-name"
-                      placeholder="Full name on card"
-                      value={cardholderName}
-                      onChange={(e) => setCardholderName(e.target.value)}
-                      required
-                      data-testid="input-cardholder-name"
-                      className="mt-2 h-12"
-                    />
-                  </div>
-
-                  <div className="flex items-center justify-center gap-3 rounded-xl border-2 border-success/20 bg-success/5 p-4 text-success">
-                    <Shield className="h-5 w-5" />
-                    <span className="font-semibold">Your payment information is secure</span>
-                  </div>
-
-                  <Button
-                    type="submit"
-                    size="lg"
-                    className="h-14 w-full rounded-full text-xl"
-                    disabled={isProcessing || !stripe}
-                    data-testid="button-complete-payment"
-                  >
-                    {isProcessing ? (
-                      <>
-                        <Spinner size="sm" className="mr-2" />
-                        Processing...
-                      </>
-                    ) : (
-                      `Pay $${parseFloat(paymentRequest.total).toFixed(2)}`
-                    )}
-                  </Button>
-                </form>
-              </Card>
-            </div>
-
-            <div className="lg:col-span-2">
-              <Card className="border-2 p-8">
-                <h3 className="mb-6 text-2xl font-bold">Order Summary</h3>
-                <div className="space-y-4">
-                  {paymentRequest.items.map((item, index) => (
-                    <div key={item.id} className="flex justify-between" data-testid={`item-${index}`}>
-                      <span className="text-muted-foreground">
-                        {item.name} x{item.quantity}
-                      </span>
-                      <span className="font-semibold">
-                        ${(parseFloat(item.price) * item.quantity).toFixed(2)}
-                      </span>
-                    </div>
-                  ))}
-                  <div className="border-t-2 pt-4 space-y-2">
-                    <div className="flex justify-between text-sm">
-                      <span className="text-muted-foreground">Subtotal</span>
-                      <span>${parseFloat(paymentRequest.subtotal).toFixed(2)}</span>
-                    </div>
-                    <div className="flex justify-between text-sm">
-                      <span className="text-muted-foreground">Tax</span>
-                      <span>${parseFloat(paymentRequest.tax).toFixed(2)}</span>
-                    </div>
-                    <div className="flex justify-between border-t pt-3">
-                      <span className="text-xl font-bold">Total</span>
-                      <span className="text-2xl font-bold text-primary" data-testid="text-order-total">
-                        ${parseFloat(paymentRequest.total).toFixed(2)}
-                      </span>
-                    </div>
-                  </div>
-                </div>
-              </Card>
+              <div className="flex justify-between border-t pt-3 text-lg font-bold">
+                <span>Total</span>
+                <span data-testid="text-order-total">${total}</span>
+              </div>
             </div>
           </div>
+
+          <form onSubmit={handleSubmit} className="space-y-5 p-6">
+            <h2 className="text-lg">Pay by card</h2>
+            <div>
+              <Label htmlFor="payer-email">Your email, for the receipt</Label>
+              <Input
+                id="payer-email"
+                type="email"
+                placeholder="you@example.com"
+                value={payerEmail}
+                onChange={(e) => setPayerEmail(e.target.value)}
+                required
+                data-testid="input-payer-email"
+                className="mt-2 h-11"
+              />
+            </div>
+
+            <div>
+              <Label>Card details</Label>
+              <div className="mt-2 rounded-md border bg-background px-3 py-3.5" data-testid="stripe-card-element">
+                <CardElement
+                  options={{
+                    style: {
+                      base: { fontSize: "16px", color: "#111118", "::placeholder": { color: "#a1a1aa" } },
+                      invalid: { color: "#dc2626" },
+                    },
+                  }}
+                />
+              </div>
+              <p className="mt-2 text-xs text-muted-foreground">Demo: use 4242 4242 4242 4242, any future date, any CVC.</p>
+            </div>
+
+            <div>
+              <Label htmlFor="cardholder-name">Name on card</Label>
+              <Input
+                id="cardholder-name"
+                placeholder="Full name"
+                value={cardholderName}
+                onChange={(e) => setCardholderName(e.target.value)}
+                required
+                data-testid="input-cardholder-name"
+                className="mt-2 h-11"
+              />
+            </div>
+
+            <Button
+              type="submit"
+              size="lg"
+              className="h-12 w-full rounded-[10px] text-base"
+              disabled={isProcessing || isDeclining || !stripe}
+              data-testid="button-complete-payment"
+            >
+              {isProcessing ? (
+                <>
+                  <Spinner size="sm" className="mr-2" />
+                  Processing…
+                </>
+              ) : (
+                `Pay $${total}`
+              )}
+            </Button>
+
+            {confirmDecline ? (
+              <div className="rounded-[10px] border bg-surface p-4 text-center text-sm">
+                <p className="mb-3">Decline this request? We’ll email the shopper.</p>
+                <div className="flex justify-center gap-2">
+                  <Button type="button" variant="outline" size="sm" onClick={() => setConfirmDecline(false)} disabled={isDeclining}>
+                    Keep it
+                  </Button>
+                  <Button type="button" variant="destructive" size="sm" onClick={handleDecline} disabled={isDeclining} data-testid="button-confirm-decline">
+                    {isDeclining ? "Declining…" : "Yes, decline"}
+                  </Button>
+                </div>
+              </div>
+            ) : (
+              <button
+                type="button"
+                onClick={() => setConfirmDecline(true)}
+                disabled={isProcessing}
+                className="block w-full text-center text-sm text-muted-foreground underline underline-offset-4 hover:text-foreground disabled:opacity-50"
+                data-testid="button-decline-request"
+              >
+                Decline this request
+              </button>
+            )}
+
+            <p className="flex items-center justify-center gap-1.5 text-xs text-muted-foreground">
+              <Shield className="h-3.5 w-3.5" /> Card handled by Stripe. The store never sees your card.
+            </p>
+          </form>
         </div>
-      </main>
-    </div>
+      </div>
+    </PayerShell>
   );
 }
 

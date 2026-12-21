@@ -9,11 +9,11 @@ export default function APIDocs() {
       path: "/api/payment-requests",
       description: "Create a new payment request",
       params: [
-        { name: "amount", type: "number", required: true, description: "Payment amount in USD" },
-        { name: "currency", type: "string", required: true, description: "Currency code (e.g., 'USD')" },
-        { name: "items", type: "array", required: true, description: "Array of item objects" },
-        { name: "payerEmail", type: "string", required: true, description: "Email of the person who will pay" },
-        { name: "buyerEmail", type: "string", required: true, description: "Email of the buyer/requester" },
+        { name: "buyerEmail", type: "string", required: true, description: "Email of the shopper who made the cart" },
+        { name: "payerContactType", type: "string", required: true, description: "\"email\" or \"phone\"" },
+        { name: "payerContact", type: "string", required: true, description: "Payer's email address or phone number" },
+        { name: "items", type: "array", required: true, description: "Items with name, price (USD) and quantity" },
+        { name: "merchantId", type: "string", required: false, description: "Your merchant ID, to see the request in your dashboard" },
       ],
     },
     {
@@ -24,64 +24,44 @@ export default function APIDocs() {
     },
     {
       method: "POST",
-      path: "/api/payments/:requestId",
-      description: "Complete a payment",
-      params: [
-        { name: "requestId", type: "string", required: true, description: "Payment request ID" },
-        { name: "paymentMethod", type: "object", required: true, description: "Payment method details" },
-      ],
+      path: "/api/payment-requests/:id/decline",
+      description: "Payer declines a pending request (the shopper is emailed)",
+      params: [{ name: "id", type: "string", required: true, description: "Payment request ID" }],
     },
   ];
 
   const quickStart = {
-    javascript: `// Install the SDK
-npm install @payforme/sdk
-
-// Initialize
-import Payforme from '@payforme/sdk';
-
-const relay = new Payforme({
-  apiKey: process.env.PAYFORME_API_KEY
+    javascript: `// No SDK needed: send the cart to the REST API
+const res = await fetch("https://payforme.cloud/api/payment-requests", {
+  method: "POST",
+  headers: { "Content-Type": "application/json" },
+  body: JSON.stringify({
+    buyerEmail: "ada@example.com",     // the shopper
+    payerContactType: "email",         // or "phone" for a text message
+    payerContact: "parent@example.com",
+    items: [{ name: "Running Shoes", price: 109.99, quantity: 1 }],
+  }),
 });
 
-// Create a payment request
-const request = await relay.createRequest({
-  amount: 99.99,
-  currency: 'USD',
-  items: [{
-    name: 'Product Name',
-    quantity: 1,
-    price: 99.99
-  }],
-  payerEmail: 'parent@example.com',
-  buyerEmail: 'buyer@example.com'
-});
+const request = await res.json();
+// The payer is emailed a link to:
+console.log(\`https://payforme.cloud/pay/\${request.id}\`);`,
+    python: `# No SDK needed: send the cart to the REST API
+import requests
 
-console.log(request.paymentUrl);`,
-    python: `# Install the SDK
-pip install payforme
-
-# Initialize
-from payforme import Payforme
-
-relay = Payforme(
-    api_key=os.getenv('PAYFORME_API_KEY')
+res = requests.post(
+    "https://payforme.cloud/api/payment-requests",
+    json={
+        "buyerEmail": "ada@example.com",      # the shopper
+        "payerContactType": "email",          # or "phone" for a text message
+        "payerContact": "parent@example.com",
+        "items": [{"name": "Running Shoes", "price": 109.99, "quantity": 1}],
+    },
 )
 
-# Create a payment request
-request = relay.create_request(
-    amount=99.99,
-    currency='USD',
-    items=[{
-        'name': 'Product Name',
-        'quantity': 1,
-        'price': 99.99
-    }],
-    payer_email='parent@example.com',
-    buyer_email='buyer@example.com'
-)
-
-print(request.payment_url)`,
+request = res.json()
+# The payer is emailed a link to:
+print(f"https://payforme.cloud/pay/{request['id']}")`,
   };
 
   return (
@@ -95,21 +75,21 @@ print(request.payment_url)`,
 
       <div className="grid gap-6 md:grid-cols-3">
         <Card className="border-2 p-8 hover-elevate">
-          <div className="mb-6 flex h-14 w-14 items-center justify-center rounded-2xl bg-gradient-to-br from-primary to-secondary">
+          <div className="mb-6 flex h-14 w-14 items-center justify-center rounded-2xl bg-primary">
             <Zap className="h-7 w-7 text-white" />
           </div>
           <h3 className="mb-3 text-xl font-bold">Quick Start</h3>
           <p className="text-muted-foreground">Up and running in under 5 minutes</p>
         </Card>
         <Card className="border-2 p-8 hover-elevate">
-          <div className="mb-6 flex h-14 w-14 items-center justify-center rounded-2xl bg-gradient-to-br from-success to-primary">
+          <div className="mb-6 flex h-14 w-14 items-center justify-center rounded-2xl bg-success">
             <Code2 className="h-7 w-7 text-white" />
           </div>
           <h3 className="mb-3 text-xl font-bold">RESTful API</h3>
           <p className="text-muted-foreground">Simple endpoints with JSON responses</p>
         </Card>
         <Card className="border-2 p-8 hover-elevate">
-          <div className="mb-6 flex h-14 w-14 items-center justify-center rounded-2xl bg-gradient-to-br from-accent to-secondary">
+          <div className="mb-6 flex h-14 w-14 items-center justify-center rounded-2xl bg-primary">
             <BookOpen className="h-7 w-7 text-white" />
           </div>
           <h3 className="mb-3 text-xl font-bold">Code Examples</h3>
@@ -144,8 +124,8 @@ print(request.payment_url)`,
               <span
                 className={`rounded-xl px-4 py-2 text-sm font-bold ${
                   endpoint.method === "POST"
-                    ? "bg-success/10 text-success"
-                    : "bg-primary/10 text-primary"
+                    ? "bg-success-tint text-success"
+                    : "bg-primary-tint text-primary"
                 }`}
               >
                 {endpoint.method}
