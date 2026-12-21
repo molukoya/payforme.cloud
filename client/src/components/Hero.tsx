@@ -76,7 +76,7 @@ export default function Hero() {
               {slides.map((slide, index) => (
                 <div
                   key={index}
-                  className={`col-start-1 row-start-1 self-end space-y-3 transition-opacity duration-700 sm:space-y-5 ${
+                  className={`col-start-1 row-start-1 self-start space-y-3 transition-opacity duration-700 sm:space-y-5 ${
                     index === currentSlide ? "opacity-100" : "pointer-events-none opacity-0"
                   }`}
                   aria-hidden={index !== currentSlide}
