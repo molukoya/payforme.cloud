@@ -12,7 +12,7 @@ export default function UseCases() {
   return (
     <section className="bg-background py-14 md:py-24">
       <div className="mx-auto max-w-6xl px-5 sm:px-8">
-        <h2 className="text-center text-4xl text-primary sm:text-5xl md:text-6xl">Made for real life</h2>
+        <h2 className="text-center text-4xl text-[#2e1065] sm:text-5xl md:text-6xl">Made for real life</h2>
         <p className="mt-3 text-center text-lg font-semibold text-foreground">Sales a normal checkout loses.</p>
         <div className="mt-8 grid grid-cols-2 gap-3 md:mt-12 lg:grid-cols-4 lg:gap-5">
           {cases.map(({ icon: Icon, title, quote, body, card, icon_ }) => (

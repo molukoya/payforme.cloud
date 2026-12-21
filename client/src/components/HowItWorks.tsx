@@ -13,7 +13,7 @@ export default function HowItWorks() {
       className="scroll-mt-20 bg-gradient-to-b from-primary-tint to-brand-pink-tint py-14 md:py-24"
     >
       <div className="mx-auto max-w-6xl px-5 sm:px-8">
-        <h2 className="text-center text-4xl text-primary sm:text-5xl md:text-6xl">How it works</h2>
+        <h2 className="text-center text-4xl text-[#2e1065] sm:text-5xl md:text-6xl">How it works</h2>
         <p className="mt-3 text-center text-lg font-semibold text-foreground">Three steps. No account for the payer.</p>
         <ol className="mt-8 grid gap-3 md:mt-12 md:grid-cols-3 md:gap-6">
           {steps.map(({ icon: Icon, title, body, iconClass }, i) => (
